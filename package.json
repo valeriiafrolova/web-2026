@@ -8,6 +8,7 @@
     "dev:vite": "npm run build:html && concurrently \"npm:watch:html\" \"vite\" \"json-server --watch api/db.json --routes api/routes.json --port 5174\"",
     "build:webpack": "npm run lint && webpack --mode=production",
     "build:vite": "npm run lint && npm run build:html && npm run check:i18n && vite build",
+    "build": "npm run build:vite",
     "preview:webpack": "npm run lint && webpack serve --mode=development",
     "preview:vite": "npm run build:vite && vite preview",
     "lint": "eslint .",
