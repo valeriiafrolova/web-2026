@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "slug": "python-for-beginners",
+    "title": "Python for Beginners",
+    "category": { "id": "data-science", "name": "Data Science & AI" },
+    "level": "Beginner",
+    "description": "Learn Python fundamentals, variables, functions and object-oriented programming.",
+    "instructor": { "name": "Jane Will", "initials": "JW" },
+    "rating": 4.9,
+    "lessons": 24,
+    "hours": 6,
+    "price": 67,
+    "image": "data-science"
+  },
+  {
+    "id": 2,
+    "slug": "javascript-essentials",
+    "title": "JavaScript Essentials",
+    "category": { "id": "programming", "name": "Programming" },
+    "level": "Beginner",
+    "description": "Master modern JavaScript: ES modules, classes, async/await and the DOM.",
+    "instructor": { "name": "Mark Davis", "initials": "MD" },
+    "rating": 4.8,
+    "lessons": 32,
+    "hours": 9,
+    "price": 80,
+    "image": "programming"
+  },
+  {
+    "id": 3,
+    "slug": "ui-ux-design-fundamentals",
+    "title": "UI/UX Design Fundamentals",
+    "category": { "id": "design", "name": "UI/UX Design" },
+    "level": "Beginner",
+    "description": "Design clean interfaces in Figma: wireframes, prototypes and design systems.",
+    "instructor": { "name": "Olivia Chen", "initials": "OC" },
+    "rating": 4.8,
+    "lessons": 28,
+    "hours": 8,
+    "price": 76,
+    "image": "design"
+  },
+  {
+    "id": 4,
+    "slug": "machine-learning-a-z",
+    "title": "Machine Learning A–Z",
+    "category": { "id": "data-science", "name": "Data Science & AI" },
+    "level": "Intermediate",
+    "description": "Train real models with scikit-learn and pandas using practical ML workflows.",
+    "instructor": { "name": "Olivia Chen", "initials": "OC" },
+    "rating": 4.8,
+    "lessons": 40,
+    "hours": 14,
+    "price": 129,
+    "image": "data-science"
+  },
+  {
+    "id": 5,
+    "slug": "typescript-in-practice",
+    "title": "TypeScript in Practice",
+    "category": { "id": "programming", "name": "Programming" },
+    "level": "Intermediate",
+    "description": "Add types to real projects: generics, utility types and safe refactoring.",
+    "instructor": { "name": "Mark Davis", "initials": "MD" },
+    "rating": 4.8,
+    "lessons": 22,
+    "hours": 7,
+    "price": 85,
+    "image": "programming"
+  }
+]

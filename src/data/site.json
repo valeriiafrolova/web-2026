@@ -1,0 +1,127 @@
+{
+  "name": "Syntax",
+  "email": "info@syntax.school",
+  "year": 2026,
+  "nav": [
+    {
+      "id": "home",
+      "href": "index.html"
+    },
+    {
+      "id": "courses",
+      "href": "courses.html"
+    },
+    {
+      "id": "details",
+      "href": "course-details.html?id=1"
+    },
+    {
+      "id": "enrollment",
+      "href": "enrollment.html?course=1"
+    }
+  ],
+  "socials": [
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "href": "https://www.instagram.com/"
+    },
+    {
+      "id": "discord",
+      "label": "Discord",
+      "href": "https://discord.com/"
+    },
+    {
+      "id": "tiktok",
+      "label": "TikTok",
+      "href": "https://www.tiktok.com/"
+    },
+    {
+      "id": "youtube",
+      "label": "YouTube",
+      "href": "https://www.youtube.com/"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/"
+    },
+    {
+      "id": "telegram",
+      "label": "Telegram",
+      "href": "https://telegram.org/"
+    }
+  ],
+  "footerColumns": [
+    {
+      "id": "pages",
+      "links": [
+        {
+          "href": "index.html",
+          "id": "home"
+        },
+        {
+          "href": "courses.html",
+          "id": "courses"
+        },
+        {
+          "href": "course-details.html?id=1",
+          "id": "details"
+        },
+        {
+          "href": "enrollment.html?course=1",
+          "id": "enrollment"
+        }
+      ]
+    },
+    {
+      "id": "company",
+      "links": [
+        {
+          "href": "index.html#why-syntax",
+          "id": "about"
+        },
+        {
+          "href": null,
+          "id": "careers"
+        },
+        {
+          "href": "mailto:info@syntax.school",
+          "id": "contact"
+        },
+        {
+          "href": "index.html#testimonials",
+          "id": "reviews"
+        }
+      ]
+    },
+    {
+      "id": "resources",
+      "links": [
+        {
+          "href": "mailto:info@syntax.school?subject=Support",
+          "id": "support"
+        },
+        {
+          "href": null,
+          "id": "faq"
+        },
+        {
+          "href": null,
+          "id": "blog"
+        }
+      ]
+    }
+  ],
+  "legal": [
+    {
+      "href": null,
+      "id": "privacy"
+    },
+    {
+      "href": null,
+      "id": "terms"
+    }
+  ],
+  "taglineCount": 3
+}

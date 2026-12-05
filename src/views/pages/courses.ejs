@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head', {
+  titleKey: 'meta.courses.title',
+  titleVars: { site: site.name },
+  descriptionKey: 'meta.courses.description'
+}) %>
+<body class="page page--courses">
+<%- include('../partials/header', { active: 'courses' }) %>
+<main class="main" id="main">
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="page-hero__inner">
+      <%- include('../partials/breadcrumbs', { block: 'page-hero', crumbs: [
+        { label: t('common.home'), key: 'common.home', href: 'index.html' },
+        { label: t('common.courses'), key: 'common.courses' }
+      ] }) %>
+      <h1 class="page-hero__title" id="page-title"<%- i18n('courses.title') %>><%= t('courses.title') %></h1>
+      <p class="page-hero__text"<%- i18n('courses.heroText') %>><%= t('courses.heroText') %></p>
+    </div>
+  </section>
+
+  <section class="catalog" aria-labelledby="results-title">
+    <header class="catalog__toolbar">
+      <div class="catalog__summary">
+        <h2 class="catalog__title" id="results-title" aria-live="polite"<%- i18n('courses.showingRange', { from: 1, to: 9, total: 48 }) %>><%= t('courses.showingRange', { from: 1, to: 9, total: 48 }) %></h2>
+        <p class="catalog__subtitle"<%- i18n('courses.filteredByYourSelection') %>><%= t('courses.filteredByYourSelection') %></p>
+      </div>
+      <div class="catalog__controls" role="search">
+        <label class="u-visually-hidden" for="course-search"<%- i18n('courses.searchCourses') %>><%= t('courses.searchCourses') %></label>
+        <input class="search__input catalog__search" id="course-search" name="q" type="search" form="filters-form" <%- i18nAttr('placeholder', 'courses.searchPlaceholder') %> autocomplete="off" maxlength="80">
+        <label class="u-visually-hidden" for="course-sort"<%- i18n('courses.sortCourses') %>><%= t('courses.sortCourses') %></label>
+        <select class="select catalog__sort" id="course-sort" name="sort" form="filters-form">
+          <option value="popular" selected<%- i18n('courses.sortMostPopular') %>><%= t('courses.sortMostPopular') %></option>
+          <option value="rating"<%- i18n('courses.sortHighestRated') %>><%= t('courses.sortHighestRated') %></option>
+          <option value="newest"<%- i18n('courses.sortNewest') %>><%= t('courses.sortNewest') %></option>
+          <option value="price-asc"<%- i18n('courses.sortPriceLowToHigh') %>><%= t('courses.sortPriceLowToHigh') %></option>
+          <option value="price-desc"<%- i18n('courses.sortPriceHighToLow') %>><%= t('courses.sortPriceHighToLow') %></option>
+        </select>
+        <button class="button button--outline catalog__filters-toggle" type="button" aria-controls="filters" aria-expanded="false">
+          <span<%- i18n('courses.filters') %>><%= t('courses.filters') %></span> <span class="catalog__filters-count">1<span class="u-visually-hidden"<%- i18n('courses.activeHidden') %>> <%= t('courses.activeHidden') %></span></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="active-filters catalog__active-filters">
+      <h3 class="u-visually-hidden"<%- i18n('courses.activeFilters') %>><%= t('courses.activeFilters') %></h3>
+      <ul class="active-filters__list">
+        <li class="active-filters__item">
+          <button class="chip" type="button" <%- i18nAttr('aria-label', 'courses.removeFilter', { name: 'Data Science & AI' }) %>>Data Science &amp; AI</button>
+        </li>
+        <li class="active-filters__item">
+          <button class="chip" type="button" <%- i18nAttr('aria-label', 'courses.removeFilter', { name: 'Beginner' }) %>>Beginner</button>
+        </li>
+      </ul>
+      <button class="active-filters__clear" type="button"<%- i18n('courses.clearAll') %>><%= t('courses.clearAll') %></button>
+    </div>
+
+    <div class="catalog__body">
+      <aside class="filters catalog__filters" id="filters" aria-labelledby="filters-title">
+        <div class="filters__header">
+          <h3 class="filters__title" id="filters-title"<%- i18n('courses.filters') %>><%= t('courses.filters') %></h3>
+          <button class="filters__close" type="button" <%- i18nAttr('aria-label', 'courses.closeFilters') %> aria-controls="filters">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form class="filters__form" id="filters-form" action="courses.html" method="get">
+          <fieldset class="filters__group">
+            <legend class="filters__legend"<%- i18n('courses.category') %>><%= t('courses.category') %></legend>
+            <ul class="filters__options">
+<% content.categories.forEach(function (cat) { var checked = cat.id === 'data-science'; -%>
+              <li class="filters__option">
+                <input class="checkbox" id="category-<%= cat.id %>" name="category" type="checkbox" value="<%= cat.id %>"<%- checked ? ' checked' : '' %>>
+                <label class="filters__label" for="category-<%= cat.id %>"><%= cat.name %></label>
+                <span class="filters__count"><span class="u-visually-hidden"<%- i18n('courses.countLabel') %>><%= t('courses.countLabel') %></span> <%= cat.count %></span>
+              </li>
+<% }); -%>
+            </ul>
+          </fieldset>
+
+          <fieldset class="filters__group">
+            <legend class="filters__legend"<%- i18n('courses.level') %>><%= t('courses.level') %></legend>
+            <ul class="filters__options">
+<% content.levels.forEach(function (level) { -%>
+              <li class="filters__option">
+                <input class="radio" id="level-<%= level.id %>" name="level" type="radio" value="<%= level.id %>">
+                <label class="filters__label" for="level-<%= level.id %>"><%= level.label %></label>
+              </li>
+<% }); -%>
+            </ul>
+          </fieldset>
+
+          <fieldset class="filters__group filters__group--price">
+            <legend class="filters__legend"<%- i18n('courses.price') %>><%= t('courses.price') %></legend>
+            <div class="range">
+              <label class="u-visually-hidden" for="price-min"<%- i18n('courses.minimumPriceUsd') %>><%= t('courses.minimumPriceUsd') %></label>
+              <input class="range__input range__input--min" id="price-min" name="priceMin" type="range" min="0" max="200" step="5" value="20">
+              <label class="u-visually-hidden" for="price-max"<%- i18n('courses.maximumPriceUsd') %>><%= t('courses.maximumPriceUsd') %></label>
+              <input class="range__input range__input--max" id="price-max" name="priceMax" type="range" min="0" max="200" step="5" value="140">
+            </div>
+            <p class="range__values">
+              <output class="range__value" for="price-min">$20</output>
+              <output class="range__value" for="price-max">$140</output>
+            </p>
+          </fieldset>
+
+          <fieldset class="filters__group">
+            <legend class="filters__legend"<%- i18n('common.rating') %>><%= t('common.rating') %></legend>
+            <ul class="filters__options">
+              <li class="filters__option">
+                <input class="radio" id="rating-45" name="rating" type="radio" value="4.5">
+                <label class="filters__label" for="rating-45"><span<%- i18n('courses.ratingUp', { rating: '4.5' }) %>><%= t('courses.ratingUp', { rating: '4.5' }) %></span> <span class="filters__stars" aria-hidden="true">★★★★★</span></label>
+              </li>
+              <li class="filters__option">
+                <input class="radio" id="rating-40" name="rating" type="radio" value="4.0">
+                <label class="filters__label" for="rating-40"><span<%- i18n('courses.ratingUp', { rating: '4.0' }) %>><%= t('courses.ratingUp', { rating: '4.0' }) %></span> <span class="filters__stars" aria-hidden="true">★★★★☆</span></label>
+              </li>
+            </ul>
+          </fieldset>
+
+          <div class="filters__actions">
+            <button class="button button--outline filters__reset" type="reset"<%- i18n('courses.resetAll') %>><%= t('courses.resetAll') %></button>
+            <button class="button button--primary filters__submit" type="submit"<%- i18n('courses.showResults', { count: 12 }) %>><%= t('courses.showResults', { count: 12 }) %></button>
+          </div>
+        </form>
+      </aside>
+
+      <div class="catalog__results">
+        <ul class="card-list catalog__list">
+<% courses.filter(function (c) { return [2, 1, 3].indexOf(c.id) !== -1; }).sort(function (a, b) { return [2, 1, 3].indexOf(a.id) - [2, 1, 3].indexOf(b.id); }).forEach(function (course) { -%>
+          <li class="card-list__item">
+            <%- include('../partials/course-card', { course: course, headingLevel: 3 }) %>
+          </li>
+<% }); -%>
+        </ul>
+
+        <nav class="pagination catalog__pagination" <%- i18nAttr('aria-label', 'courses.pagination') %>>
+          <ul class="pagination__list">
+            <li class="pagination__item">
+              <span class="pagination__link pagination__link--prev pagination__link--disabled" aria-hidden="true">&lsaquo;</span>
+            </li>
+<% [1, 2, 3, 4, '…', 6].forEach(function (p) { -%>
+            <li class="pagination__item">
+<% if (p === '…') { -%>
+              <span class="pagination__ellipsis" aria-hidden="true">…</span>
+<% } else if (p === 1) { -%>
+              <a class="pagination__link pagination__link--active" href="courses.html?page=1" aria-current="page"><span class="u-visually-hidden"<%- i18n('courses.pageHidden') %>><%= t('courses.pageHidden') %></span> 1</a>
+<% } else { -%>
+              <a class="pagination__link" href="courses.html?page=<%= p %>"><span class="u-visually-hidden"<%- i18n('courses.pageHidden') %>><%= t('courses.pageHidden') %></span> <%= p %></a>
+<% } -%>
+            </li>
+<% }); -%>
+            <li class="pagination__item">
+              <a class="pagination__link pagination__link--next" href="courses.html?page=2" <%- i18nAttr('aria-label', 'courses.nextPage') %>>&rsaquo;</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </section>
+</main>
+<%- include('../partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<ul class="social <%= block %>__social" <%- i18nAttr('aria-label', 'socialLinks.label') %>>
+<% site.socials.forEach(function (s) { -%>
+  <li class="social__item">
+    <a class="social__link social__link--<%= s.id %>" href="<%= s.href %>" rel="noopener">
+      <img class="social__icon" src="assets/img/social/<%= s.id %>.png" width="20" height="20" alt="<%= s.label %>" loading="lazy">
+    </a>
+  </li>
+<% }); -%>
+</ul>

@@ -1,0 +1,14 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title<%- i18n(titleKey, locals.titleVars) %>><%= t(titleKey, locals.titleVars) %></title>
+  <meta name="description" <%- i18nAttr('content', descriptionKey, locals.descriptionVars) %>>
+  <meta name="theme-color" content="#6366f1">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+<% if (locals.jsonLd) { -%>
+  <script type="application/ld+json">
+<%- JSON.stringify(jsonLd, null, 2) %>
+  </script>
+<% } -%>
+  <script type="module" src="js/main.js"></script>
+</head>

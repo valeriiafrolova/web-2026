@@ -1,0 +1,11 @@
+<article class="testimonial <%= block %>__testimonial">
+  <p class="testimonial__rating"><span class="u-visually-hidden"<%- i18n('testimonial.rated', { rating: review.rating }) %>><%= t('testimonial.rated', { rating: review.rating }) %></span><span class="testimonial__stars" aria-hidden="true"><%= '★'.repeat(review.rating) %></span></p>
+  <blockquote class="testimonial__quote">
+    <p>“<%= review.quote %>”</p>
+  </blockquote>
+  <footer class="testimonial__author">
+    <span class="avatar testimonial__avatar" aria-hidden="true"><%= review.initials %></span>
+    <h3 class="testimonial__name"><%= review.name %></h3>
+    <p class="testimonial__course"><%= review.course %></p>
+  </footer>
+</article>

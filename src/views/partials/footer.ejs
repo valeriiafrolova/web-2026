@@ -1,0 +1,42 @@
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <%- include('logo', { block: 'footer' }) %>
+      <p class="footer__tagline">
+<% for (var i = 1; i <= site.taglineCount; i++) { var tk = 'footer.tagline' + i; -%>
+        <span<%- i18n(tk) %>><%= t(tk) %></span><%- i < site.taglineCount ? '<br>' : '' %>
+<% } -%>
+      </p>
+      <%- include('social-links', { block: 'footer' }) %>
+    </div>
+    <nav class="footer__nav" <%- i18nAttr('aria-label', 'footer.navLabel') %>>
+<% site.footerColumns.forEach(function (col) { -%>
+      <section class="footer__column" aria-labelledby="footer-<%= col.id %>">
+        <h2 class="footer__title" id="footer-<%= col.id %>"<%- i18n('footer.columns.' + col.id + '.title') %>><%= t('footer.columns.' + col.id + '.title') %></h2>
+        <ul class="footer__list">
+<% col.links.forEach(function (link) { -%>
+          <li class="footer__item">
+<% if (link.href) { -%>
+            <a class="footer__link" href="<%= link.href %>"<%- i18n('footer.columns.' + col.id + '.' + link.id) %>><%= t('footer.columns.' + col.id + '.' + link.id) %></a>
+<% } else { -%>
+            <span class="footer__link footer__link--soon"<%- i18n('footer.columns.' + col.id + '.' + link.id) %>><%= t('footer.columns.' + col.id + '.' + link.id) %></span>
+<% } -%>
+          </li>
+<% }); -%>
+        </ul>
+      </section>
+<% }); -%>
+    </nav>
+    <div class="footer__bottom">
+      <p class="footer__copyright"><small>&copy; <time datetime="<%= site.year %>"><%= site.year %></time> <span<%- i18n('footer.rights', { name: site.name }) %>><%= t('footer.rights', { name: site.name }) %></span></small></p>
+      <address class="footer__contact">
+        <a class="footer__email" href="mailto:<%= site.email %>"><%= site.email %></a>
+      </address>
+      <ul class="footer__legal">
+<% site.legal.forEach(function (link) { -%>
+        <li class="footer__legal-item"><span class="footer__link footer__link--soon"<%- i18n('footer.legal.' + link.id) %>><%= t('footer.legal.' + link.id) %></span></li>
+<% }); -%>
+      </ul>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,26 @@
+<% var h = locals.headingLevel || 3; -%>
+<article class="course-card course-card--<%= course.category.id %>">
+  <%- include('topic-image', {
+    image: course.image,
+    className: 'course-card__media',
+    sizes: '(min-width: 1280px) 310px, (min-width: 768px) 45vw, calc(100vw - 32px)'
+  }) %>
+  <div class="course-card__body">
+    <p class="badge badge--outline course-card__category"><%= course.category.name %></p>
+    <h<%= h %> class="course-card__title"><%= course.title %></h<%= h %>>
+    <p class="course-card__description"><%= course.description %></p>
+    <p class="course-card__author">
+      <span class="avatar avatar--sm" aria-hidden="true"><%= course.instructor.initials %></span>
+      <span class="u-visually-hidden"<%- i18n('courseCard.instructor') %>><%= t('courseCard.instructor') %></span> <%= course.instructor.name %>
+    </p>
+    <ul class="course-card__meta">
+      <li class="course-card__meta-item course-card__meta-item--rating"><span class="u-visually-hidden"<%- i18n('courseCard.rating') %>><%= t('courseCard.rating') %></span> <%= course.rating %></li>
+      <li class="course-card__meta-item course-card__meta-item--lessons"<%- i18n('courseCard.lessons', { count: course.lessons }) %>><%= t('courseCard.lessons', { count: course.lessons }) %></li>
+      <li class="course-card__meta-item course-card__meta-item--duration"<%- i18n('courseCard.hours', { count: course.hours }) %>><%= t('courseCard.hours', { count: course.hours }) %></li>
+    </ul>
+  </div>
+  <footer class="course-card__footer">
+    <a class="course-card__link" href="course-details.html?id=<%= course.id %>"><span<%- i18n('courseCard.viewDetails') %>><%= t('courseCard.viewDetails') %></span><span class="u-visually-hidden">: <%= course.title %></span></a>
+    <p class="course-card__price"><span class="u-visually-hidden"<%- i18n('courseCard.price') %>><%= t('courseCard.price') %></span> <data value="<%= course.price %>">$<%= course.price %></data></p>
+  </footer>
+</article>

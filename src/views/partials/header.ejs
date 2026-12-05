@@ -1,0 +1,22 @@
+<a class="skip-link" href="#main"<%- i18n('header.skipToContent') %>><%= t('header.skipToContent') %></a>
+<header class="header">
+  <div class="header__inner">
+    <%- include('logo', { block: 'header' }) %>
+    <button class="header__burger" type="button" <%- i18nAttr('aria-label', 'header.openMenu') %> aria-expanded="false" aria-controls="site-menu">
+      <span class="header__burger-icon" aria-hidden="true">&#9776;</span>
+    </button>
+    <div class="header__menu" id="site-menu">
+      <nav class="nav header__nav" <%- i18nAttr('aria-label', 'header.navLabel') %>>
+        <ul class="nav__list">
+<% site.nav.forEach(function (item) { var isActive = item.id === active; -%>
+          <li class="nav__item">
+            <a class="nav__link<%= isActive ? ' nav__link--active' : '' %>" href="<%= item.href %>"<%- i18n('nav.' + item.id) %><%- isActive ? ' aria-current="page"' : '' %>><%= t('nav.' + item.id) %></a>
+          </li>
+<% }); -%>
+        </ul>
+      </nav>
+      <button class="button button--outline header__sign-in" type="button"<%- i18n('header.signIn') %>><%= t('header.signIn') %></button>
+      <%- include('social-links', { block: 'header' }) %>
+    </div>
+  </div>
+</header>

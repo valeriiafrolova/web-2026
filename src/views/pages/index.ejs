@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head', {
+  titleKey: 'meta.home.title',
+  titleVars: { site: site.name },
+  descriptionKey: 'meta.home.description'
+}) %>
+<body class="page page--home">
+<%- include('../partials/header', { active: 'home' }) %>
+<main class="main" id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__inner">
+      <p class="hero__eyebrow"<%- i18n('home.heroEyebrow') %>><%= t('home.heroEyebrow') %></p>
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__title-line"<%- i18n('home.heroLine1') %>><%= t('home.heroLine1') %></span>
+        <span class="hero__title-line"<%- i18n('home.heroLine2') %>><%= t('home.heroLine2') %></span>
+      </h1>
+      <p class="hero__text"<%- i18n('home.heroText') %>><%= t('home.heroText') %></p>
+      <form class="search hero__search" action="courses.html" method="get" role="search">
+        <label class="u-visually-hidden" for="hero-search"<%- i18n('home.searchPlaceholder') %>><%= t('home.searchPlaceholder') %></label>
+        <input class="search__input" id="hero-search" name="q" type="search" <%- i18nAttr('placeholder', 'home.searchPlaceholder') %> autocomplete="off" maxlength="80">
+        <button class="button button--primary search__button" type="submit"<%- i18n('home.search') %>><%= t('home.search') %></button>
+      </form>
+      <div class="hero__popular">
+        <p class="hero__popular-label" id="popular-label"<%- i18n('home.popular') %>><%= t('home.popular') %></p>
+        <ul class="hero__tags" aria-labelledby="popular-label">
+<% content.popularSearches.forEach(function (tag) { -%>
+          <li class="hero__tag-item"><a class="tag hero__tag" href="courses.html?q=<%= encodeURIComponent(tag) %>"><%= tag %></a></li>
+<% }); -%>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-labelledby="stats-title">
+    <h2 class="u-visually-hidden" id="stats-title"<%- i18n('home.syntaxInNumbers') %>><%= t('home.syntaxInNumbers') %></h2>
+    <ul class="stats__list">
+<% content.stats.forEach(function (stat) { -%>
+      <li class="stats__item">
+        <p class="stats__value"><data value="<%= stat.value %>"><%= stat.display %></data><span class="stats__suffix"><%= stat.suffix %></span></p>
+        <p class="stats__label"<%- i18n('home.stats.' + stat.id) %>><%= t('home.stats.' + stat.id) %></p>
+      </li>
+<% }); -%>
+    </ul>
+  </section>
+
+  <section class="categories" aria-labelledby="categories-title">
+    <header class="section-header categories__header">
+      <p class="section-header__eyebrow"<%- i18n('home.curatedPathways') %>><%= t('home.curatedPathways') %></p>
+      <h2 class="section-header__title" id="categories-title"<%- i18n('home.exploreOurCategories') %>><%= t('home.exploreOurCategories') %></h2>
+      <a class="section-header__link" href="courses.html"<%- i18n('home.allCategories') %>><%= t('home.allCategories') %></a>
+    </header>
+    <ul class="categories__list">
+<% content.categories.forEach(function (cat) { -%>
+      <li class="categories__item">
+        <a class="category-card category-card--<%= cat.id %>" href="courses.html?category=<%= cat.id %>">
+          <span class="category-card__icon" aria-hidden="true"></span>
+          <h3 class="category-card__title"><%= cat.name %></h3>
+          <p class="category-card__topics"><%= cat.topics %></p>
+        </a>
+      </li>
+<% }); -%>
+    </ul>
+  </section>
+
+  <section class="popular" aria-labelledby="popular-title">
+    <header class="section-header popular__header">
+      <p class="section-header__eyebrow"<%- i18n('home.studentFavorites') %>><%= t('home.studentFavorites') %></p>
+      <h2 class="section-header__title" id="popular-title"<%- i18n('home.popularCourses') %>><%= t('home.popularCourses') %></h2>
+      <a class="section-header__link" href="courses.html"<%- i18n('common.viewAllCourses') %>><%= t('common.viewAllCourses') %></a>
+    </header>
+    <ul class="card-list popular__list">
+<% courses.filter(function (c) { return [1, 2, 3].indexOf(c.id) !== -1; }).forEach(function (course) { -%>
+      <li class="card-list__item">
+        <%- include('../partials/course-card', { course: course, headingLevel: 3 }) %>
+      </li>
+<% }); -%>
+    </ul>
+    <a class="button button--outline popular__more" href="courses.html"<%- i18n('common.viewAllCourses') %>><%= t('common.viewAllCourses') %></a>
+  </section>
+
+  <section class="features" id="why-syntax" aria-labelledby="features-title">
+    <header class="section-header section-header--center features__header">
+      <p class="section-header__eyebrow"<%- i18n('home.whySyntax') %>><%= t('home.whySyntax') %></p>
+      <h2 class="section-header__title" id="features-title"<%- i18n('home.learnTheWayThatWorks') %>><%= t('home.learnTheWayThatWorks') %></h2>
+      <p class="section-header__text"<%- i18n('home.practicalLessonsRealProjectsAnd') %>><%= t('home.practicalLessonsRealProjectsAnd') %></p>
+    </header>
+    <ul class="features__list">
+<% content.features.forEach(function (f) { -%>
+      <li class="feature features__item feature--<%= f.id %>">
+        <span class="feature__icon" aria-hidden="true"></span>
+        <h3 class="feature__title"<%- i18n('home.features.' + f.id + '.title') %>><%= t('home.features.' + f.id + '.title') %></h3>
+        <p class="feature__text"<%- i18n('home.features.' + f.id + '.text') %>><%= t('home.features.' + f.id + '.text') %></p>
+      </li>
+<% }); -%>
+    </ul>
+  </section>
+
+  <section class="testimonials" id="testimonials" aria-labelledby="testimonials-title">
+    <header class="section-header testimonials__header">
+      <p class="section-header__eyebrow"<%- i18n('home.successStories') %>><%= t('home.successStories') %></p>
+      <h2 class="section-header__title" id="testimonials-title"<%- i18n('home.whatOurStudentsSay') %>><%= t('home.whatOurStudentsSay') %></h2>
+      <p class="testimonials__summary"><span class="u-visually-hidden"<%- i18n('home.averageRating') %>><%= t('home.averageRating') %></span> <span<%- i18n('home.testimonialsSummary') %>><%= t('home.testimonialsSummary') %></span></p>
+    </header>
+    <ul class="testimonials__list">
+<% content.homeTestimonials.forEach(function (review) { -%>
+      <li class="testimonials__item">
+        <%- include('../partials/testimonial', { review: review, block: 'testimonials' }) %>
+      </li>
+<% }); -%>
+    </ul>
+    <div class="testimonials__dots">
+<% content.homeTestimonials.forEach(function (review, i) { -%>
+      <button class="testimonials__dot<%= i === 0 ? ' testimonials__dot--active' : '' %>" type="button" <%- i18nAttr('aria-label', 'home.showReview', { n: i + 1, total: content.homeTestimonials.length }) %><%- i === 0 ? ' aria-current="true"' : '' %>></button>
+<% }); -%>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <h2 class="cta__title" id="cta-title"<%- i18n('home.readyToBuildYourNext') %>><%= t('home.readyToBuildYourNext') %></h2>
+    <p class="cta__text"<%- i18n('home.join12000LearnersAnd') %>><%= t('home.join12000LearnersAnd') %></p>
+    <a class="button button--light cta__button" href="courses.html"<%- i18n('home.browseCourses') %>><%= t('home.browseCourses') %></a>
+  </section>
+</main>
+<%- include('../partials/footer') %>
+</body>
+</html>

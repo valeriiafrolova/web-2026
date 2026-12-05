@@ -1,0 +1,4 @@
+<section class="help-box <%= block %>__help" aria-labelledby="<%= block %>-help-title">
+  <h2 class="help-box__title" id="<%= block %>-help-title"<%- i18n('help.title') %>><%= t('help.title') %></h2>
+  <p class="help-box__text"><span<%- i18n('help.writeTo') %>><%= t('help.writeTo') %></span> <a class="help-box__link" href="mailto:<%= site.email %>"><%= site.email %></a> <span<%- i18n('help.reply') %>><%= t('help.reply') %></span></p>
+</section>

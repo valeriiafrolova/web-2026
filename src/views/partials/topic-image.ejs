@@ -1,0 +1,9 @@
+<%
+  var base = 'assets/img/topics/' + image + '-';
+  var widths = [172, 344, 688];
+  var set = function (ext) { return widths.map(function (w) { return base + w + '.' + ext + ' ' + w + 'w'; }).join(', '); };
+-%>
+<picture class="<%= className %>">
+  <source type="image/webp" srcset="<%= set('webp') %>" sizes="<%= sizes %>">
+  <img class="<%= className %>-img" src="<%= base %>344.png" srcset="<%= set('png') %>" sizes="<%= sizes %>" width="344" height="184" <%- locals.altKey ? i18nAttr('alt', altKey) : 'alt=""' %> loading="<%= locals.loading || 'lazy' %>" decoding="async"<%- locals.loading === 'eager' ? ' fetchpriority="high"' : '' %>>
+</picture>

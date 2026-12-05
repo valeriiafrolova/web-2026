@@ -1,0 +1,268 @@
+{
+  "breadcrumbs": {
+    "label": "Breadcrumb"
+  },
+  "common": {
+    "apply": "Apply",
+    "courses": "Courses",
+    "enrollment": "Enrollment",
+    "home": "Home",
+    "instructor": "Instructor",
+    "rating": "Rating",
+    "reviews": "Reviews",
+    "students": "Students",
+    "viewAllCourses": "View all courses"
+  },
+  "courseCard": {
+    "hours": "{count} hours",
+    "instructor": "Instructor:",
+    "lessons": "{count} lessons",
+    "price": "Price:",
+    "rating": "Rating:",
+    "viewDetails": "View course details"
+  },
+  "courseDetails": {
+    "access": "Access",
+    "addToWishlist": "Add to wishlist",
+    "courseCurriculum": "Course curriculum",
+    "courseSections": "Course sections",
+    "courseTags": "Course tags",
+    "coursesCount": "{count} courses",
+    "createdBy": "Created by",
+    "currentPrice": "Current price:",
+    "curriculum": "Curriculum",
+    "discountOff": "{percent}% off",
+    "duration": "Duration",
+    "earlyBird": "Early-bird price ends in {days} days",
+    "enrollNow": "Enroll now",
+    "enrolledStudentsOnly": "Enrolled students only",
+    "heroImageAlt": "Illustration: laptop with Python code and a chart",
+    "instructorRating": "Instructor rating",
+    "keepLearning": "Keep learning",
+    "lastUpdated": "Last updated",
+    "lesson": "Lesson",
+    "moduleLessons": "{module} lessons",
+    "moneyBackGuarantee": "30-day money-back guarantee",
+    "originalPrice": "Original price:",
+    "outOf5": "out of 5",
+    "overview": "Overview",
+    "percent": "Percent",
+    "preview": "Preview",
+    "previewThisCourse": "Preview this course",
+    "priceAndEnrollment": "Price and enrollment",
+    "ratingDistribution": "Rating distribution",
+    "ratingValue": "{rating} rating",
+    "relatedCourses": "Related courses",
+    "reviewsCount": "{count} reviews",
+    "reviewsCountParens": "({count} reviews)",
+    "shareOfReviews": "Share of reviews",
+    "stars": "Stars",
+    "starsHidden": "stars",
+    "studentReviews": "Student reviews",
+    "studentsCount": "{count} students",
+    "thisCourseIncludes": "This course includes",
+    "totals": "{modules} modules · {lessons} lessons · {duration}",
+    "updated": "Updated",
+    "whatYoullLearn": "What you’ll learn",
+    "yourInstructor": "Your instructor"
+  },
+  "courses": {
+    "activeFilters": "Active filters",
+    "activeHidden": "active",
+    "category": "Category",
+    "clearAll": "Clear all",
+    "closeFilters": "Close filters",
+    "countLabel": "courses:",
+    "filteredByYourSelection": "Filtered by your selection",
+    "filters": "Filters",
+    "heroText": "120+ expert-led courses in programming, design, data and security. Filter by category, level, price and rating.",
+    "level": "Level",
+    "maximumPriceUsd": "Maximum price, USD",
+    "minimumPriceUsd": "Minimum price, USD",
+    "nextPage": "Next page",
+    "pageHidden": "Page",
+    "pagination": "Pagination",
+    "price": "Price",
+    "ratingUp": "{rating} & up",
+    "removeFilter": "Remove filter: {name}",
+    "resetAll": "Reset all",
+    "searchCourses": "Search courses",
+    "searchPlaceholder": "Search courses, skills or instructors",
+    "showResults": "Show {count} results",
+    "showingRange": "Showing {from}–{to} of {total} courses",
+    "sortCourses": "Sort courses",
+    "sortHighestRated": "Sort: Highest rated",
+    "sortMostPopular": "Sort: Most popular",
+    "sortNewest": "Sort: Newest",
+    "sortPriceHighToLow": "Sort: Price, high to low",
+    "sortPriceLowToHigh": "Sort: Price, low to high",
+    "title": "Explore All Courses"
+  },
+  "enrollment": {
+    "agreeTerms": "I agree to the Terms of Service and Privacy Policy",
+    "agreements": "Agreements",
+    "backToCourse": "Back to course",
+    "completedHidden": "(completed)",
+    "confirmEnrollment": "Confirm enrollment",
+    "emailAddress": "Email address",
+    "emailHint": "We will send the enrollment confirmation here.",
+    "enrollmentForm": "Enrollment form",
+    "enrollmentProgress": "Enrollment progress",
+    "firstName": "First name",
+    "heroText": "Three quick steps — it takes less than 2 minutes. No real payment is processed.",
+    "lastName": "Last name",
+    "lines": {
+      "addon": "Mentor support plan",
+      "base": "Course price",
+      "discount": "Early-bird discount"
+    },
+    "newsletter": "Send me course updates and study tips",
+    "orderSummary": "Order summary",
+    "perks": {
+      "certificate": "Certificate of completion",
+      "demo": "No real payment — demo checkout",
+      "lifetime": "Lifetime access"
+    },
+    "personalInformation": "Personal information",
+    "phoneError": "Enter a full phone number, e.g. +380 67 123 45 67",
+    "phoneOptional": "Phone (optional)",
+    "promoCode": "Promo code",
+    "promoPlaceholder": "Enter promocode",
+    "steps": {
+      "confirmation": "Confirmation",
+      "confirmationHint": "Check & enroll",
+      "course": "Course",
+      "details": "Your details",
+      "detailsHint": "Contact & plan"
+    },
+    "title": "Enroll in {course}",
+    "total": "Total"
+  },
+  "footer": {
+    "columns": {
+      "company": {
+        "about": "About",
+        "careers": "Careers",
+        "contact": "Contact",
+        "reviews": "Reviews",
+        "title": "Company"
+      },
+      "pages": {
+        "courses": "Courses",
+        "details": "Course details",
+        "enrollment": "Enrollment",
+        "home": "Home",
+        "title": "Pages"
+      },
+      "resources": {
+        "blog": "Blog",
+        "faq": "FAQ",
+        "support": "Support",
+        "title": "Resources"
+      }
+    },
+    "legal": {
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service"
+    },
+    "navLabel": "Footer",
+    "rights": "{name}. All rights reserved.",
+    "tagline1": "Syntax — learn, build, create.",
+    "tagline2": "Practical coding skills for real-world projects.",
+    "tagline3": "Build your next chapter with Syntax."
+  },
+  "header": {
+    "navLabel": "Main",
+    "openMenu": "Open menu",
+    "signIn": "Sign in",
+    "skipToContent": "Skip to content"
+  },
+  "help": {
+    "reply": "— we reply within 24 hours.",
+    "title": "Questions about enrollment?",
+    "writeTo": "Write to"
+  },
+  "home": {
+    "allCategories": "All categories",
+    "averageRating": "Average rating",
+    "browseCourses": "Browse courses",
+    "curatedPathways": "Curated pathways",
+    "exploreOurCategories": "Explore Our Categories",
+    "features": {
+      "certificate": {
+        "text": "Earn a verified certificate to share with employers.",
+        "title": "Certificate"
+      },
+      "mentors": {
+        "text": "Get answers from industry experts within 24 hours.",
+        "title": "Mentor support"
+      },
+      "pace": {
+        "text": "Short video lessons you can take anytime, on any device.",
+        "title": "Learn at your pace"
+      },
+      "projects": {
+        "text": "Build a portfolio with projects reviewed by mentors.",
+        "title": "Real-world projects"
+      }
+    },
+    "heroEyebrow": "Your future in tech starts here",
+    "heroLine1": "Learn Tech Skills.",
+    "heroLine2": "Build Your Future.",
+    "heroText": "Explore expert-led online courses in programming, design, data science, and more. Learn at your own pace and turn your ambitions into real skills.",
+    "join12000LearnersAnd": "Join 12,000+ learners and start your first course today.",
+    "learnTheWayThatWorks": "Learn the way that works for you",
+    "popular": "Popular:",
+    "popularCourses": "Popular Courses",
+    "practicalLessonsRealProjectsAnd": "Practical lessons, real projects and people who help you along the way.",
+    "readyToBuildYourNext": "Ready to build your next chapter?",
+    "search": "Search",
+    "searchPlaceholder": "What do you want to learn today?",
+    "showReview": "Show review {n} of {total}",
+    "stats": {
+      "courses": "Expert-led courses",
+      "graduates": "Graduates hired",
+      "rating": "Average student rating",
+      "students": "Students learning"
+    },
+    "studentFavorites": "Student favorites",
+    "successStories": "Success stories",
+    "syntaxInNumbers": "Syntax in numbers",
+    "testimonialsSummary": "4.9 · 3,400+ reviews",
+    "whatOurStudentsSay": "What our students say",
+    "whySyntax": "Why Syntax"
+  },
+  "logo": {
+    "alt": "Syntax — Home"
+  },
+  "meta": {
+    "courseDetails": {
+      "description": "Learn Python from scratch: 24 lessons, 5 practice projects and a mentor-reviewed final project. Rated 4.9 by 1,240 students.",
+      "title": "{course} | {site}"
+    },
+    "courses": {
+      "description": "Browse 120+ expert-led IT courses. Filter by category, level, price and rating.",
+      "title": "Explore All Courses | {site}"
+    },
+    "enrollment": {
+      "description": "Enroll in {course} in three quick steps. Demo checkout — no real payment is processed.",
+      "title": "Enroll in {course} | {site}"
+    },
+    "home": {
+      "description": "Expert-led online courses in programming, design, data science and cybersecurity. Learn at your own pace with Syntax.",
+      "title": "Learn Tech Skills Online | {site}"
+    }
+  },
+  "nav": {
+    "courses": "Courses",
+    "details": "Course details",
+    "enrollment": "Enrollment",
+    "home": "Home"
+  },
+  "socialLinks": {
+    "label": "Syntax on social media"
+  },
+  "testimonial": {
+    "rated": "Rated {rating} out of 5"
+  }
+}

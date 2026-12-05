@@ -1,0 +1,87 @@
+# Syntax — Online IT Courses Catalog
+
+Навчальний проєкт з дисципліни «Веб-технології та веб-дизайн».
+**Тема №5 — Online IT Courses Catalog.** Збірка: **Vite**. Дані для ЛР 4: `json-server` (`/topic5/...`).
+
+## ЛР 2 — HTML-розмітка та семантика
+
+| Сторінка | Файл | Шаблон EJS |
+|---|---|---|
+| Home | `src/index.html` | `src/views/pages/index.ejs` |
+| Courses (каталог) | `src/courses.html` | `src/views/pages/courses.ejs` |
+| Course details | `src/course-details.html` | `src/views/pages/course-details.ejs` |
+| Enrollment (форма) | `src/enrollment.html` | `src/views/pages/enrollment.ejs` |
+
+> `src/*.html` **генеруються** з EJS-шаблонів командою `npm run build:html`.
+> Редагувати треба `src/views/**` та `src/data/*.json`, а не готові `.html`.
+
+### Що виконано
+
+**Обов'язкова частина (6 б.)**
+- Семантичні теги: `header`, `nav`, `main`, `section`, `article`, `aside`, `footer`; таблиці (`table` + `caption` + `th scope`) — уроки модуля та розподіл оцінок; форми — пошук, фільтри, промокод, запис на курс.
+- Один `h1` на сторінку, рівні заголовків без пропусків.
+- Навігація — список посилань, активний пункт має `aria-current="page"`; breadcrumbs — `nav` + `ol`.
+- Responsive images: `picture` + `source type="image/webp"` + `srcset` (172w / 344w / 688w) + `sizes`, фолбек PNG, `width`/`height` на кожному `img`.
+- `alt` за змістом: логотип — `alt="Syntax — Home"`, картки курсів — `alt=""` (назва вже є текстом поруч).
+- `aria-label` лише на кнопках/посиланнях без тексту (бургер, закрити фільтри, пагінація).
+- Усі переходи — відносні посилання (`index.html`, `courses.html`, `course-details.html?id=1`, `enrollment.html?course=1`).
+- Форми: кожне поле має `label for`, групи в `fieldset` + `legend`, `type` / `name` / `autocomplete` / `required` / `pattern` проставлені; кнопки мають `type`.
+
+**Додаткова частина (до 10 б.)**
+- **EJS-шаблонізатор** для повторюваних блоків: `src/views/partials/` — `head`, `header`, `footer`, `logo`, `social-links`, `breadcrumbs`, `course-card`, `topic-image`, `testimonial`, `help-box`. Картки рендеряться циклом з `src/data/courses.json`. Збирає сторінки скрипт `scripts/build-html.js`.
+- **schema.org**: JSON-LD типу `Course` (з `Offer`, `AggregateRating`, `CourseInstance`, `Person`) у `<head>` сторінки `course-details.html`. Перевірка: <https://validator.schema.org>.
+
+**Бонус (до 12 б.) — підготовка до i18n**
+- Усі текстові вузли мають `data-i18n="ключ"`, а текстові атрибути — `data-i18n-placeholder`, `data-i18n-aria-label`, `data-i18n-alt`, `data-i18n-title`, `data-i18n-content` (meta description).
+- Для рядків із числами та іменами — плейсхолдери `{count}` у словнику і `data-i18n-vars='{"count":24}'` в розмітці.
+- Словник окремо: `src/i18n/en.json` (~200 ключів: шапка, підвал, навігація, заголовки, підписи форм, aria-label, alt, title/description сторінок).
+- Словник — єдине джерело тексту: EJS-хелпери `t()`, `i18n()`, `i18nAttr()` (див. `scripts/build-html.js`) беруть рядки з `en.json`, тож розмітка й словник не розходяться; відсутній ключ зупиняє збірку.
+- `npm run check:i18n` (`scripts/check-i18n.js`) знаходить у згенерованому HTML рядки без ключа; запускається в `build:vite` і `build:pages`.
+- Заготовка клієнтського модуля `src/js/core/i18n.js` (`t`, `applyTranslations`, `setLanguage`) — перемикач мови не реалізовано, як і вимагає завдання.
+- Не перекладаються дані з набору (курси, категорії, рівні, відгуки, модулі й уроки): у ЛР 4 вони приходять з json-server. Також не перекладаються бренди, e-mail і символи-глифи.
+
+Стилів немає (ЛР 3), інлайнових стилів немає, класи — за BEM. Службові класи: `u-visually-hidden` (приховано візуально, доступно скрінрідеру), `skip-link`.
+
+## Структура
+
+```
+api/                    json-server (db.json, routes.json)
+scripts/build-html.js   EJS → src/*.html
+src/
+  index.html, courses.html, course-details.html, enrollment.html   (згенеровані)
+  views/
+    pages/              4 шаблони сторінок
+    partials/           шапка, підвал, картка курсу, ...
+  data/                 site.json, courses.json, content.json — дані для шаблонів
+  i18n/en.json          словник UI-рядків (ключі з data-i18n)
+  assets/img/
+    topics/             ілюстрації курсів: *.png + *.webp, 172/344/688 px
+    logo/               логотип 1x/2x (png + webp)
+    social/             іконки соцмереж
+  js/                   main.js + api/ core/ (для ЛР 4)
+  styles/               SCSS 7-1 (для ЛР 3)
+eslint.config.js, .editorconfig, vite.config.js
+```
+
+## Команди
+
+```bash
+npm install
+npm run dev:vite      # генерує HTML, стежить за шаблонами, запускає Vite + json-server
+npm run build:html    # лише EJS → HTML
+npm run lint          # ESLint
+npm run check:i18n    # усі UI-рядки в HTML мають ключ i18n
+npm run build:vite    # lint + HTML + збірка в dist/
+npm run build:pages   # те саме, але в docs/ — для GitHub Pages
+```
+
+## Preview (GitHub Pages)
+
+1. `npm run build:pages` — збірка потрапляє в `docs/`.
+2. Закомітити `docs/` і запушити.
+3. GitHub → **Settings → Pages** → Source: *Deploy from a branch*, Branch: `main`, folder `/docs`.
+
+`base: "./"` у `vite.config.js` робить усі шляхи відносними, тому зображення та посилання працюють і з підкаталогу репозиторію.
+
+## Академічна доброчесність
+Див. `DEVLOG.md` та `Prompts.md`.

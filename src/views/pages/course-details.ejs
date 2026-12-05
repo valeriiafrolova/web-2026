@@ -1,0 +1,261 @@
+<%
+  var d = content.courseDetails;
+  var course = courses.find(function (c) { return c.id === d.courseId; });
+  var related = d.relatedIds.map(function (id) { return courses.find(function (c) { return c.id === id; }); });
+  var jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: course.title,
+    description: d.headline,
+    courseCode: course.slug,
+    inLanguage: 'en',
+    educationalLevel: course.level,
+    about: course.category.name,
+    provider: { '@type': 'Organization', name: site.name, email: site.email },
+    instructor: { '@type': 'Person', name: d.instructor.name, jobTitle: d.instructorTitle },
+    aggregateRating: { '@type': 'AggregateRating', ratingValue: course.rating, bestRating: 5, reviewCount: d.reviewsCount },
+    offers: { '@type': 'Offer', category: 'Paid', price: d.price, priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
+    hasCourseInstance: {
+      '@type': 'CourseInstance',
+      courseMode: 'Online',
+      courseWorkload: 'PT' + course.hours + 'H',
+      instructor: { '@type': 'Person', name: d.instructor.name }
+    }
+  };
+-%>
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head', {
+  titleKey: 'meta.courseDetails.title',
+  titleVars: { course: course.title, site: site.name },
+  descriptionKey: 'meta.courseDetails.description',
+  jsonLd: jsonLd
+}) %>
+<body class="page page--details">
+<%- include('../partials/header', { active: 'details' }) %>
+<main class="main" id="main">
+  <article class="course" aria-labelledby="course-title">
+    <header class="course-hero">
+      <div class="course-hero__inner">
+        <%- include('../partials/breadcrumbs', { block: 'course-hero', crumbs: [
+          { label: t('common.home'), key: 'common.home', href: 'index.html' },
+          { label: t('common.courses'), key: 'common.courses', href: 'courses.html' },
+          { label: course.category.name, href: 'courses.html?category=' + course.category.id },
+          { label: course.title }
+        ] }) %>
+        <div class="course-hero__content">
+          <ul class="course-hero__badges" <%- i18nAttr('aria-label', 'courseDetails.courseTags') %>>
+            <li class="badge badge--outline"><%= course.category.name %></li>
+<% d.badges.forEach(function (b) { -%>
+            <li class="badge badge--<%= b.toLowerCase() %>"><%= b %></li>
+<% }); -%>
+          </ul>
+          <h1 class="course-hero__title" id="course-title"><%= course.title %></h1>
+          <p class="course-hero__text"><%= d.headline %></p>
+          <dl class="course-hero__meta">
+            <div class="course-hero__meta-item course-hero__meta-item--rating">
+              <dt class="u-visually-hidden"<%- i18n('common.rating') %>><%= t('common.rating') %></dt>
+              <dd><span class="course-hero__stars" aria-hidden="true">★★★★★</span> <%= course.rating %> <span class="u-visually-hidden"<%- i18n('courseDetails.outOf5') %>><%= t('courseDetails.outOf5') %></span></dd>
+            </div>
+            <div class="course-hero__meta-item">
+              <dt class="u-visually-hidden"<%- i18n('common.reviews') %>><%= t('common.reviews') %></dt>
+              <dd<%- i18n('courseDetails.reviewsCountParens', { count: d.reviewsCount.toLocaleString('en-US') }) %>><%= t('courseDetails.reviewsCountParens', { count: d.reviewsCount.toLocaleString('en-US') }) %></dd>
+            </div>
+            <div class="course-hero__meta-item course-hero__meta-item--students">
+              <dt class="u-visually-hidden"<%- i18n('common.students') %>><%= t('common.students') %></dt>
+              <dd<%- i18n('courseDetails.studentsCount', { count: d.studentsCount.toLocaleString('en-US') }) %>><%= t('courseDetails.studentsCount', { count: d.studentsCount.toLocaleString('en-US') }) %></dd>
+            </div>
+            <div class="course-hero__meta-item course-hero__meta-item--updated">
+              <dt class="u-visually-hidden"<%- i18n('courseDetails.lastUpdated') %>><%= t('courseDetails.lastUpdated') %></dt>
+              <dd><span<%- i18n('courseDetails.updated') %>><%= t('courseDetails.updated') %></span> <time datetime="<%= d.updated.iso %>"><%= d.updated.label %></time></dd>
+            </div>
+          </dl>
+          <p class="course-hero__author">
+            <span class="avatar" aria-hidden="true"><%= d.instructor.initials %></span>
+            <span class="course-hero__author-text">
+              <span<%- i18n('courseDetails.createdBy') %>><%= t('courseDetails.createdBy') %></span> <a class="course-hero__author-link" href="#instructor"><%= d.instructor.name %></a>
+              <span class="course-hero__author-role"><%= d.instructorTitle %></span>
+            </span>
+          </p>
+        </div>
+        <div class="course-hero__preview">
+          <%- include('../partials/topic-image', {
+            image: course.image,
+            className: 'course-hero__media',
+            sizes: '(min-width: 1280px) 352px, (min-width: 768px) 50vw, calc(100vw - 32px)',
+            altKey: 'courseDetails.heroImageAlt',
+            loading: 'eager'
+          }) %>
+          <button class="course-hero__preview-button" type="button"<%- i18n('courseDetails.previewThisCourse') %>><%= t('courseDetails.previewThisCourse') %></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="course__layout">
+      <aside class="pricing course__aside" aria-labelledby="pricing-title">
+        <div class="pricing__card">
+          <h2 class="u-visually-hidden" id="pricing-title"<%- i18n('courseDetails.priceAndEnrollment') %>><%= t('courseDetails.priceAndEnrollment') %></h2>
+          <p class="pricing__price">
+            <span class="u-visually-hidden"<%- i18n('courseDetails.currentPrice') %>><%= t('courseDetails.currentPrice') %></span>
+            <data class="pricing__current" value="<%= d.price %>">$<%= d.price %></data>
+            <span class="u-visually-hidden"<%- i18n('courseDetails.originalPrice') %>><%= t('courseDetails.originalPrice') %></span>
+            <del class="pricing__old">$<%= d.oldPrice %></del>
+            <span class="badge badge--success pricing__discount"<%- i18n('courseDetails.discountOff', { percent: d.discount }) %>><%= t('courseDetails.discountOff', { percent: d.discount }) %></span>
+          </p>
+          <p class="pricing__deadline"<%- i18n('courseDetails.earlyBird', { days: d.earlyBirdDays }) %>><%= t('courseDetails.earlyBird', { days: d.earlyBirdDays }) %></p>
+          <a class="button button--primary pricing__enroll" href="enrollment.html?course=<%= course.id %>"<%- i18n('courseDetails.enrollNow') %>><%= t('courseDetails.enrollNow') %></a>
+          <button class="button button--outline pricing__wishlist" type="button" aria-pressed="false"<%- i18n('courseDetails.addToWishlist') %>><%= t('courseDetails.addToWishlist') %></button>
+          <p class="pricing__guarantee"<%- i18n('courseDetails.moneyBackGuarantee') %>><%= t('courseDetails.moneyBackGuarantee') %></p>
+          <h3 class="pricing__subtitle"<%- i18n('courseDetails.thisCourseIncludes') %>><%= t('courseDetails.thisCourseIncludes') %></h3>
+          <ul class="pricing__includes">
+<% d.includes.forEach(function (item, i) { -%>
+            <li class="pricing__include pricing__include--<%= i + 1 %>"><%= item %></li>
+<% }); -%>
+          </ul>
+        </div>
+        <%- include('../partials/help-box', { block: 'course' }) %>
+      </aside>
+
+      <div class="course__content">
+        <nav class="tabs course__tabs" <%- i18nAttr('aria-label', 'courseDetails.courseSections') %>>
+          <ul class="tabs__list">
+            <li class="tabs__item"><a class="tabs__link tabs__link--active" href="#overview" aria-current="true"<%- i18n('courseDetails.overview') %>><%= t('courseDetails.overview') %></a></li>
+            <li class="tabs__item"><a class="tabs__link" href="#curriculum"<%- i18n('courseDetails.curriculum') %>><%= t('courseDetails.curriculum') %></a></li>
+            <li class="tabs__item"><a class="tabs__link" href="#instructor"<%- i18n('common.instructor') %>><%= t('common.instructor') %></a></li>
+            <li class="tabs__item"><a class="tabs__link" href="#reviews"<%- i18n('common.reviews') %>><%= t('common.reviews') %></a></li>
+          </ul>
+        </nav>
+
+        <section class="learn" id="overview" aria-labelledby="learn-title">
+          <h2 class="learn__title" id="learn-title"<%- i18n('courseDetails.whatYoullLearn') %>><%= t('courseDetails.whatYoullLearn') %></h2>
+          <ul class="learn__list">
+<% d.learn.forEach(function (item) { -%>
+            <li class="learn__item"><%= item %></li>
+<% }); -%>
+          </ul>
+        </section>
+
+        <section class="curriculum" id="curriculum" aria-labelledby="curriculum-title">
+          <header class="curriculum__header">
+            <h2 class="curriculum__title" id="curriculum-title"<%- i18n('courseDetails.courseCurriculum') %>><%= t('courseDetails.courseCurriculum') %></h2>
+            <p class="curriculum__totals"<%- i18n('courseDetails.totals', { modules: d.totals.modules, lessons: d.totals.lessons, duration: d.totals.duration }) %>><%= t('courseDetails.totals', { modules: d.totals.modules, lessons: d.totals.lessons, duration: d.totals.duration }) %></p>
+          </header>
+          <ol class="curriculum__modules">
+<% d.modules.forEach(function (m, i) { -%>
+            <li class="curriculum__module">
+              <details class="module"<%- m.open ? ' open' : '' %>>
+                <summary class="module__summary">
+                  <h3 class="module__title"><%= m.label %> · <%= m.title %></h3>
+                  <span class="module__meta"><%= m.meta %></span>
+                </summary>
+<% if (m.lessons) { -%>
+                <table class="lessons module__lessons">
+                  <caption class="u-visually-hidden"<%- i18n('courseDetails.moduleLessons', { module: m.label }) %>><%= t('courseDetails.moduleLessons', { module: m.label }) %></caption>
+                  <thead class="u-visually-hidden">
+                    <tr>
+                      <th scope="col"<%- i18n('courseDetails.lesson') %>><%= t('courseDetails.lesson') %></th>
+                      <th scope="col"<%- i18n('courseDetails.access') %>><%= t('courseDetails.access') %></th>
+                      <th scope="col"<%- i18n('courseDetails.duration') %>><%= t('courseDetails.duration') %></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+<% m.lessons.forEach(function (l) { -%>
+                    <tr class="lessons__row">
+                      <th class="lessons__title" scope="row"><%= l.title %></th>
+                      <td class="lessons__access"><% if (l.preview) { %><button class="badge badge--soft lessons__preview" type="button"><span<%- i18n('courseDetails.preview') %>><%= t('courseDetails.preview') %></span><span class="u-visually-hidden">: <%= l.title %></span></button><% } else { %><span class="u-visually-hidden"<%- i18n('courseDetails.enrolledStudentsOnly') %>><%= t('courseDetails.enrolledStudentsOnly') %></span><% } %></td>
+                      <td class="lessons__duration"><time datetime="<%= l.iso %>"><%= l.duration %></time></td>
+                    </tr>
+<% }); -%>
+                  </tbody>
+                </table>
+<% } else { -%>
+                <p class="module__description"><%= m.summary %></p>
+<% } -%>
+              </details>
+            </li>
+<% }); -%>
+          </ol>
+        </section>
+
+        <section class="instructor" id="instructor" aria-labelledby="instructor-title">
+          <h2 class="instructor__heading" id="instructor-title"<%- i18n('courseDetails.yourInstructor') %>><%= t('courseDetails.yourInstructor') %></h2>
+          <div class="instructor__card">
+            <span class="avatar avatar--lg instructor__avatar" aria-hidden="true"><%= d.instructor.initials %></span>
+            <h3 class="instructor__name"><%= d.instructor.name %></h3>
+            <p class="instructor__title"><%= d.instructor.title %></p>
+            <dl class="instructor__stats">
+              <div class="instructor__stat instructor__stat--rating">
+                <dt class="u-visually-hidden"<%- i18n('courseDetails.instructorRating') %>><%= t('courseDetails.instructorRating') %></dt>
+                <dd<%- i18n('courseDetails.ratingValue', { rating: d.instructor.rating }) %>><%= t('courseDetails.ratingValue', { rating: d.instructor.rating }) %></dd>
+              </div>
+              <div class="instructor__stat instructor__stat--students">
+                <dt class="u-visually-hidden"<%- i18n('common.students') %>><%= t('common.students') %></dt>
+                <dd<%- i18n('courseDetails.studentsCount', { count: d.instructor.students }) %>><%= t('courseDetails.studentsCount', { count: d.instructor.students }) %></dd>
+              </div>
+              <div class="instructor__stat instructor__stat--courses">
+                <dt class="u-visually-hidden"<%- i18n('common.courses') %>><%= t('common.courses') %></dt>
+                <dd<%- i18n('courseDetails.coursesCount', { count: d.instructor.courses }) %>><%= t('courseDetails.coursesCount', { count: d.instructor.courses }) %></dd>
+              </div>
+            </dl>
+            <p class="instructor__bio"><%= d.instructor.bio %></p>
+          </div>
+        </section>
+
+        <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+          <h2 class="reviews__title" id="reviews-title"<%- i18n('courseDetails.studentReviews') %>><%= t('courseDetails.studentReviews') %></h2>
+          <div class="reviews__summary">
+            <p class="reviews__score">
+              <span class="reviews__average"><%= course.rating %></span>
+              <span class="reviews__stars" aria-hidden="true">★★★★★</span>
+              <span class="reviews__count"<%- i18n('courseDetails.reviewsCount', { count: d.reviewsCount.toLocaleString('en-US') }) %>><%= t('courseDetails.reviewsCount', { count: d.reviewsCount.toLocaleString('en-US') }) %></span>
+            </p>
+            <table class="rating-table reviews__breakdown">
+              <caption class="u-visually-hidden"<%- i18n('courseDetails.ratingDistribution') %>><%= t('courseDetails.ratingDistribution') %></caption>
+              <thead class="u-visually-hidden">
+                <tr>
+                  <th scope="col"<%- i18n('courseDetails.stars') %>><%= t('courseDetails.stars') %></th>
+                  <th scope="col"<%- i18n('courseDetails.shareOfReviews') %>><%= t('courseDetails.shareOfReviews') %></th>
+                  <th scope="col"<%- i18n('courseDetails.percent') %>><%= t('courseDetails.percent') %></th>
+                </tr>
+              </thead>
+              <tbody>
+<% d.ratingBreakdown.forEach(function (r) { -%>
+                <tr class="rating-table__row">
+                  <th class="rating-table__stars" scope="row"><%= r.stars %> <span class="u-visually-hidden"<%- i18n('courseDetails.starsHidden') %>><%= t('courseDetails.starsHidden') %></span><span aria-hidden="true">★</span></th>
+                  <td class="rating-table__bar"><meter class="rating-table__meter" min="0" max="100" value="<%= r.percent %>"><%= r.percent %>%</meter></td>
+                  <td class="rating-table__percent"><%= r.percent %>%</td>
+                </tr>
+<% }); -%>
+              </tbody>
+            </table>
+          </div>
+          <ul class="reviews__list">
+<% d.reviews.forEach(function (review) { -%>
+            <li class="reviews__item">
+              <%- include('../partials/testimonial', { review: review, block: 'reviews' }) %>
+            </li>
+<% }); -%>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <section class="related" aria-labelledby="related-title">
+    <header class="section-header related__header">
+      <p class="section-header__eyebrow"<%- i18n('courseDetails.keepLearning') %>><%= t('courseDetails.keepLearning') %></p>
+      <h2 class="section-header__title" id="related-title"<%- i18n('courseDetails.relatedCourses') %>><%= t('courseDetails.relatedCourses') %></h2>
+      <a class="section-header__link" href="courses.html"<%- i18n('common.viewAllCourses') %>><%= t('common.viewAllCourses') %></a>
+    </header>
+    <ul class="card-list related__list">
+<% related.forEach(function (c) { -%>
+      <li class="card-list__item">
+        <%- include('../partials/course-card', { course: c, headingLevel: 3 }) %>
+      </li>
+<% }); -%>
+    </ul>
+  </section>
+</main>
+<%- include('../partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,312 @@
+{
+  "categories": [
+    {
+      "id": "programming",
+      "name": "Programming",
+      "topics": "Full-Stack Web, Python, JavaScript, TypeScript & C++",
+      "count": 48
+    },
+    {
+      "id": "design",
+      "name": "UI/UX Design",
+      "topics": "Figma, Wireframing, Prototyping & Design Systems",
+      "count": 24
+    },
+    {
+      "id": "data-science",
+      "name": "Data Science & AI",
+      "topics": "Python, Machine Learning, Data Analytics & LLM Applications",
+      "count": 36
+    },
+    {
+      "id": "web",
+      "name": "Web Development",
+      "topics": "Frontend Development, Backend Technologies & Web Applications",
+      "count": 42
+    },
+    {
+      "id": "game-dev",
+      "name": "Game Development",
+      "topics": "Unity, Unreal Engine, C#, 2D & 3D Game Design",
+      "count": 18
+    },
+    {
+      "id": "security",
+      "name": "Cybersecurity",
+      "topics": "Ethical Hacking, Penetration Testing, Network Security",
+      "count": 22
+    }
+  ],
+  "stats": [
+    {
+      "value": 2500,
+      "display": "2,500",
+      "suffix": "+",
+      "id": "graduates"
+    },
+    {
+      "value": 12000,
+      "display": "12,000",
+      "suffix": "+",
+      "id": "students"
+    },
+    {
+      "value": 4.9,
+      "display": "4.9",
+      "suffix": "/5",
+      "id": "rating"
+    },
+    {
+      "value": 120,
+      "display": "120",
+      "suffix": "+",
+      "id": "courses"
+    }
+  ],
+  "popularSearches": [
+    "Python",
+    "JavaScript",
+    "Figma",
+    "Machine Learning"
+  ],
+  "features": [
+    {
+      "id": "pace"
+    },
+    {
+      "id": "projects"
+    },
+    {
+      "id": "mentors"
+    },
+    {
+      "id": "certificate"
+    }
+  ],
+  "homeTestimonials": [
+    {
+      "quote": "The projects felt like real work. Three months later I landed my first junior developer job.",
+      "name": "Sophia Carter",
+      "initials": "SC",
+      "course": "Python for Beginners",
+      "rating": 5
+    },
+    {
+      "quote": "Clear structure, friendly mentors and lots of practice. My portfolio finally looks professional.",
+      "name": "Emily Parker",
+      "initials": "EP",
+      "course": "UI/UX Design Fundamentals",
+      "rating": 5
+    },
+    {
+      "quote": "Every module ends with a mini-project. Deploying my own app for the first time felt amazing.",
+      "name": "Ethan Mitchell",
+      "initials": "EM",
+      "course": "Full-Stack Web with React",
+      "rating": 5
+    }
+  ],
+  "levels": [
+    {
+      "id": "all",
+      "label": "All levels"
+    },
+    {
+      "id": "beginner",
+      "label": "Beginner"
+    },
+    {
+      "id": "intermediate",
+      "label": "Intermediate"
+    },
+    {
+      "id": "advanced",
+      "label": "Advanced"
+    }
+  ],
+  "courseDetails": {
+    "courseId": 1,
+    "headline": "Learn Python fundamentals, variables, functions and object-oriented programming — and finish with a real project for your portfolio.",
+    "badges": [
+      "Beginner",
+      "Bestseller"
+    ],
+    "reviewsCount": 1240,
+    "studentsCount": 12400,
+    "updated": {
+      "iso": "2026-10",
+      "label": "Oct 2026"
+    },
+    "instructorTitle": "Senior Data Scientist",
+    "price": 89,
+    "oldPrice": 129,
+    "discount": 31,
+    "earlyBirdDays": 2,
+    "includes": [
+      "6 hours of on-demand video",
+      "24 lessons + 5 practice projects",
+      "Certificate of completion",
+      "Lifetime access",
+      "Mentor Q&A support"
+    ],
+    "learn": [
+      "Write clean Python code with variables, loops and conditions",
+      "Understand classes, objects and inheritance",
+      "Organize logic with functions and modules",
+      "Debug errors and read tracebacks with confidence",
+      "Work with lists, dictionaries and files",
+      "Build a complete console project for your portfolio"
+    ],
+    "totals": {
+      "modules": 6,
+      "lessons": 24,
+      "duration": "6 h total"
+    },
+    "modules": [
+      {
+        "label": "Module 1",
+        "title": "Getting started with Python",
+        "meta": "5 lessons · 48 min",
+        "open": true,
+        "summary": "Set up your environment and write your first lines of Python.",
+        "lessons": [
+          {
+            "title": "Installing Python & VS Code",
+            "preview": true,
+            "duration": "08:12",
+            "iso": "PT8M12S"
+          },
+          {
+            "title": "Your first program",
+            "preview": true,
+            "duration": "06:40",
+            "iso": "PT6M40S"
+          },
+          {
+            "title": "Variables and data types",
+            "preview": false,
+            "duration": "12:05",
+            "iso": "PT12M5S"
+          },
+          {
+            "title": "Operators and expressions",
+            "preview": false,
+            "duration": "10:30",
+            "iso": "PT10M30S"
+          },
+          {
+            "title": "Practice: tip calculator",
+            "preview": false,
+            "duration": "11:00",
+            "iso": "PT11M"
+          }
+        ]
+      },
+      {
+        "label": "Module 2",
+        "title": "Control flow: conditions & loops",
+        "meta": "6 lessons · 1 h 10 min",
+        "summary": "Make decisions with if/else and repeat work with for and while loops."
+      },
+      {
+        "label": "Module 3",
+        "title": "Functions and modules",
+        "meta": "5 lessons · 1 h 05 min",
+        "summary": "Split code into reusable functions and organize it into modules."
+      },
+      {
+        "label": "Module 4",
+        "title": "Lists, dictionaries & files",
+        "meta": "5 lessons · 58 min",
+        "summary": "Store collections of data and read or write files on disk."
+      },
+      {
+        "label": "Module 5",
+        "title": "Object-oriented programming",
+        "meta": "3 lessons · 52 min",
+        "summary": "Model real things with classes, objects and inheritance."
+      },
+      {
+        "label": "Final project",
+        "title": "Console quiz game",
+        "meta": "Project · reviewed by a mentor",
+        "summary": "Combine everything you learned into a complete console application."
+      }
+    ],
+    "instructor": {
+      "name": "Jane Will",
+      "initials": "JW",
+      "title": "Senior Data Scientist · 10+ years in Python & ML",
+      "rating": 4.9,
+      "students": "18,200",
+      "courses": 6,
+      "bio": "Jane has 10+ years of experience in Python and machine learning. She has taught thousands of beginners how to go from zero to their first real project — step by step, with plenty of practice."
+    },
+    "ratingBreakdown": [
+      {
+        "stars": 5,
+        "percent": 82
+      },
+      {
+        "stars": 4,
+        "percent": 13
+      },
+      {
+        "stars": 3,
+        "percent": 3
+      },
+      {
+        "stars": 2,
+        "percent": 1
+      },
+      {
+        "stars": 1,
+        "percent": 1
+      }
+    ],
+    "reviews": [
+      {
+        "quote": "The projects felt like real work. Three months later I landed my first junior developer job.",
+        "name": "Zoe Campbell",
+        "initials": "ZC",
+        "course": "Python for Beginners",
+        "rating": 5
+      },
+      {
+        "quote": "Every module ends with a mini-project. Deploying my own app for the first time felt amazing.",
+        "name": "Victoria Hughes",
+        "initials": "VH",
+        "course": "Full-Stack Web with React",
+        "rating": 5
+      }
+    ],
+    "relatedIds": [
+      4,
+      2,
+      5
+    ]
+  },
+  "enrollment": {
+    "courseId": 1,
+    "lines": [
+      {
+        "display": "$89",
+        "type": "base"
+      },
+      {
+        "display": "+$60",
+        "type": "addon"
+      },
+      {
+        "display": "−$20",
+        "type": "discount"
+      }
+    ],
+    "total": 129,
+    "perks": [
+      "certificate",
+      "lifetime",
+      "demo"
+    ]
+  }
+}
