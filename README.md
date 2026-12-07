@@ -11,27 +11,21 @@
 
 ```
 src/styles/
-├── main.scss              лише @use, жодного правила
-├── abstracts/             нічого не компілюється в CSS самостійно
-│   ├── _index.scss        @forward variables / icons / functions / mixins
-│   ├── _variables.scss    токени з Figma: кольори, шрифти, брейкпоінти, spacing, radius, тіні, motion
-│   ├── _icons.scss        набір іконок макета (Lucide, 1.75px) як SVG-фрагменти
-│   ├── _functions.scss    rem(), tint(), shade(), alpha(), space(), fs(), radius(), icon()
-│   └── _mixins.scss       media-up, container, flex, grid, text-style, row/col, brand-gradient, glow-surface, icon, ...
-├── base/                  fonts (Inter), reset, typography, animations, utilities, print
-├── components/            button, badge, input, course-card, filters, pricing, ... (по партіалу на блок)
-├── layout/                page, grid, header, nav, hero, footer
-├── pages/                 home, courses, details, enrollment (лише розкладка секцій сторінки)
-├── themes/                _default.scss (світла тема)
-└── vendors/               порожньо: сторонніх стилів немає
+├── main.scss           
+├── abstracts/          
+│   ├── _index.scss   
+│   ├── _variables.scss   
+│   ├── _icons.scss      
+│   ├── _functions.scss   
+│   └── _mixins.scss     
+├── base/                 
+├── components/    
+├── layout/              
+├── pages/                 
+├── themes/               
+└── vendors/              
 ```
 
-### Токени з макета
-
-- Кольори: фон `#f8fafc`, текст `#0f172a`, бренд-градієнт індиго → синій, м'які поверхні `#eef0fe`, лілово-блакитне «сяйво» hero та футера. Значення знято з макета (`DESIGN/*.png`), а там, де макет не проходив контраст 4.5:1, трохи затемнено (кінець градієнта кнопок `#2b6edf` замість `#4e90f4`).
-- Шрифт — Inter (variable, латиниця + кирилиця), підключений локально через `@font-face` у `base/_fonts.scss`; файли у `src/assets/fonts/`.
-- Іконки з Components / Icons: 31 іконка набору у `abstracts/_icons.scss`; функція `icon('name')` збирає `data:image/svg+xml` для `mask-image`, тому іконка бере колір з `currentColor` (міксин `icon`). Для іконок усередині `input` — `icon-color()` (`background-image`). Додаткових HTTP-запитів немає.
-- Зображення курсів і логотип — з ЛР 2 (ті самі файли макета), без змін.
 
 ### Що виконано
 
@@ -51,16 +45,6 @@ src/styles/
 
 **Бонус (до 12 б.)**
 - Власний грід-міксин `row($gutter)` / `col($span, $total, $gutter)` з підтримкою gutters (`abstracts/_mixins.scss`). Використовується в `layout/_grid.scss` (`.card-list`) та в `pages/_home.scss` (категорії, відгуки).
-
-> Бургер-меню, випадна панель фільтрів і слайдер відгуків (точки) потребують JS — це ЛР 4. До того часу на мобільному меню показано рядком під логотипом, панель фільтрів завжди відкрита, а кнопки-перемикачі приховані через CSS. Відгуки на мобільному гортаються свайпом (`scroll-snap`).
-
-### Перевірка
-
-```bash
-npm run lint          # ESLint + stylelint (stylelint-config-standard-scss + stylelint-order)
-npm run lint:styles   # лише stylelint
-npm run build:css     # компіляція main.scss -> dist/main.css (стиснутий)
-```
 
 ## ЛР 2 — HTML-розмітка та семантика
 
