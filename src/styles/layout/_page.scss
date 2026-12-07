@@ -1,0 +1,11 @@
+@use '../abstracts' as *;
+
+.page {
+  @include flex(column);
+  position: relative;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1 0 auto;
+}

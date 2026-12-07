@@ -1,6 +1,55 @@
-// _typography.scss
-@use "../abstracts/functions" as *;
+@use '../abstracts' as *;
 
-h1 { font-size: rem(32); }
-h2 { font-size: rem(24); }
-p  { font-size: rem(16); line-height: 1.6; }
+html {
+  font-size: 100%;
+}
+
+body {
+  font-family: $font-body;
+  @include text-style(fs(base), 1.6, $weight-regular);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: $font-heading;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  @include text-style(fs(xxl), 1.1, $weight-bold);
+
+  @include media-up(md) {
+    font-size: fs(display);
+  }
+
+  @include media-up(lg) {
+    font-size: fs(hero);
+  }
+}
+
+h2 {
+  @include text-style(fs(xl), 1.25, $weight-bold);
+
+  @include media-up(md) {
+    font-size: fs(xxl);
+  }
+}
+
+h3 {
+  @include text-style(fs(md), 1.3, $weight-semibold);
+}
+
+h4 {
+  @include text-style(fs(base), 1.4, $weight-semibold);
+}
+
+small {
+  font-size: fs(sm);
+}
+
+del {
+  color: $color-text-muted;
+}

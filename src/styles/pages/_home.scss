@@ -1,23 +1,247 @@
-// _home.scss
-@use "../abstracts/mixins" as *;
+@use '../abstracts' as *;
+@use 'sass:math';
 
-.home {
-  @include container();
-  padding-block: 24px;
+.stats {
+  @include container;
+  padding-block: space(8) 0;
 
-  &__title { margin-bottom: 16px; }
-  &__grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-    @include respond(md) { grid-template-columns: repeat(2, 1fr); }
-    @include respond(lg) { grid-template-columns: repeat(3, 1fr); }
+  @include media-up(lg) {
+    padding-block: space(12) 0;
+  }
+
+  &__list {
+    @include grid(repeat(3, 1fr), space(2));
+
+    @include media-up(md) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  &__item {
+    text-align: center;
+
+    &:nth-child(4) {
+      display: none;
+
+      @include media-up(md) {
+        display: block;
+      }
+    }
+
+    &:nth-child(3) {
+      --stats-value-color: #{$color-primary};
+      --stats-suffix-color: #{$color-text};
+    }
+  }
+
+  &__value {
+    color: var(--stats-value-color, #{$color-text});
+    @include text-style(fs(xl), 1.2, $weight-semibold);
+
+    @include media-up(md) {
+      font-size: fs(xxl);
+    }
+  }
+
+  &__suffix {
+    color: var(--stats-suffix-color, #{$color-primary});
+  }
+
+  &__label {
+    color: $color-text-muted;
+    font-size: fs(xs);
+
+    @include media-up(md) {
+      font-size: fs(sm);
+    }
   }
 }
 
-.card {
-  padding: 16px;
-  border: 1px solid rgba(255,255,255,.08);
-  border-radius: 8px;
-  background: rgba(255,255,255,.02);
+.categories,
+.popular,
+.features,
+.testimonials {
+  @include container;
+  @include section-y;
+}
+
+.categories {
+  &__list {
+    @include row(space(4));
+  }
+
+  &__item {
+    @include col(12, 12, space(4));
+
+    @include media-up(md) {
+      @include col(6, 12, space(4));
+    }
+  }
+}
+
+.popular {
+  &__more {
+    width: 100%;
+    margin-top: space(6);
+
+    &::after {
+      @include icon('arrow-right', rem(18));
+    }
+
+    @include media-up(md) {
+      display: none;
+    }
+  }
+}
+
+.features {
+  &__list {
+    @include grid(1fr, space(3));
+
+    @include media-up(md) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: space(8);
+    }
+
+    @include media-up(lg) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}
+
+.testimonials {
+  &__summary {
+    color: $color-text;
+    font-size: fs(sm);
+    font-weight: $weight-medium;
+
+    &::before {
+      content: '\2605\2605\2605\2605\2605';
+      margin-right: space(2);
+      color: $color-warning;
+      letter-spacing: 0.15em;
+    }
+
+    @include media-up(md) {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: end;
+    }
+  }
+
+  &__list {
+    @include flex(row, flex-start, stretch, space(4));
+    position: relative;
+    margin-inline: -#{$gutter-sm};
+    padding-inline: $gutter-sm;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    @include media-up(md) {
+      @include row;
+      column-gap: 0;
+      margin-inline: -#{math.div($gutter-md, 2)};
+      padding-inline: 0;
+      overflow: visible;
+    }
+  }
+
+  &__item {
+    flex: 0 0 calc(100% - #{$gutter-sm * 2});
+    scroll-snap-align: center;
+
+    @include media-up(md) {
+      @include col(6);
+    }
+
+    @include media-up(lg) {
+      @include col(4);
+    }
+  }
+
+  &__dots {
+    display: none;
+  }
+}
+
+.cta {
+  position: relative;
+  display: grid;
+  gap: space(2);
+  width: calc(100% - #{$gutter-sm * 2});
+  max-width: $container-max;
+  margin: space(10) auto 0;
+  padding: space(8) space(6);
+  overflow: hidden;
+  border-radius: radius(xl);
+  @include brand-gradient(135deg);
+  color: $color-on-primary;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: alpha($color-on-primary, 0.1);
+    pointer-events: none;
+  }
+
+  &::before {
+    inset: auto auto -50% -8%;
+    width: 45%;
+    aspect-ratio: 1;
+  }
+
+  &::after {
+    inset: -40% 8% auto auto;
+    width: 28%;
+    aspect-ratio: 1;
+  }
+
+  &__title,
+  &__text,
+  &__button {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__title {
+    max-width: rem(560);
+    @include text-style(fs(xl), 1.2, $weight-bold);
+  }
+
+  &__text {
+    max-width: rem(560);
+    font-size: fs(base);
+  }
+
+  &__button {
+    margin-top: space(4);
+
+    &::after {
+      @include icon('arrow-right', rem(18));
+    }
+  }
+
+  @include media-up(md) {
+    grid-template-columns: 1fr auto;
+    column-gap: space(8);
+    align-items: center;
+    padding: space(10) space(16);
+
+    &__title {
+      font-size: rem(36);
+    }
+
+    &__text {
+      font-size: fs(md);
+    }
+
+    &__button {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      margin-top: 0;
+    }
+  }
 }

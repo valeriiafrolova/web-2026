@@ -1,0 +1,106 @@
+@use '../abstracts' as *;
+
+.checkout {
+  @include container($container-narrow);
+  @include grid(1fr, space(6));
+  padding-block: space(6) 0;
+
+  @include media-up(lg) {
+    grid-template-columns: minmax(0, 1fr) rem(356);
+    column-gap: space(6);
+    align-items: start;
+    padding-block: space(12) 0;
+  }
+
+  &__main {
+    @include flex(column, flex-start, stretch, space(6));
+    min-width: 0;
+
+    @include media-up(md) {
+      padding: space(8);
+      border: 1px solid $color-border;
+      border-radius: radius(xl);
+      background: $color-surface;
+    }
+  }
+
+  &__steps {
+    @include media-up(md) {
+      padding-bottom: space(6);
+      border-bottom: 1px solid $color-border;
+    }
+  }
+
+  &__aside {
+    @include flex(column, flex-start, stretch, space(4));
+  }
+}
+
+.enroll-form {
+  @include flex(column, flex-start, stretch, space(6));
+  padding: space(5);
+  border: 1px solid $color-border;
+  border-radius: radius(xl);
+  background: $color-surface;
+
+  @include media-up(md) {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  &__group {
+    @include flex(column, flex-start, stretch, space(4));
+
+    &--consent {
+      padding-top: space(6);
+      border-top: 1px solid $color-border;
+    }
+  }
+
+  &__legend {
+    margin-bottom: space(4);
+  }
+
+  &__title {
+    @include text-style(fs(lg), 1.3, $weight-semibold);
+
+    @include media-up(md) {
+      font-size: fs(xl);
+    }
+  }
+
+  &__grid {
+    @include grid(1fr, space(4));
+
+    @include media-up(md) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: space(5) space(6);
+    }
+  }
+
+  &__actions {
+    @include flex(column-reverse, flex-start, stretch, space(4));
+
+    @include media-up(md) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  &__back {
+    color: $color-primary;
+    font-weight: $weight-semibold;
+    text-align: center;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+
+  &__submit::after {
+    @include icon('arrow-right', rem(18));
+  }
+}

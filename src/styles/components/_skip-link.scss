@@ -1,0 +1,17 @@
+@use '../abstracts' as *;
+
+.skip-link {
+  position: absolute;
+  inset: space(2) auto auto space(2);
+  z-index: $z-header + 1;
+  padding: space(3) space(4);
+  border-radius: radius(sm);
+  background: $color-primary;
+  color: $color-on-primary;
+  font-weight: $weight-semibold;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}

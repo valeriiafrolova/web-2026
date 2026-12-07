@@ -1,4 +1,114 @@
-// _footer.scss
-@use "../abstracts/mixins" as *;
+@use '../abstracts' as *;
 
-.u-footer { @include container(); padding: 24px 0; border-top: 1px solid rgba(255,255,255,.1); margin-top: 40px; }
+.footer {
+  margin-top: space(20);
+  background:
+    radial-gradient(ellipse 40% 80% at 50% 0%, rgb(255 255 255 / 85%) 0%, rgb(255 255 255 / 0%) 100%),
+    linear-gradient(110deg, $footer-start 0%, $footer-mid 55%, $footer-end 100%);
+  color: $color-text-footer;
+
+  @include media-up(lg) {
+    margin-top: rem(120);
+  }
+
+  &__inner {
+    @include container;
+    @include grid(1fr, space(8));
+    padding-block: space(8);
+
+    @include media-up(lg) {
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: space(16);
+      padding-block: rem(56) space(8);
+    }
+  }
+
+  &__brand {
+    @include flex(column, flex-start, flex-start, space(4));
+  }
+
+  &__tagline {
+    font-size: fs(sm);
+  }
+
+  &__nav {
+    @include grid(repeat(3, auto), space(6));
+    justify-content: space-between;
+
+    @include media-up(lg) {
+      column-gap: space(10);
+    }
+  }
+
+  &__title {
+    margin-bottom: space(3);
+    color: $color-text;
+    @include text-style(fs(sm), 1.4, $weight-semibold);
+    letter-spacing: 0;
+
+    @include media-up(md) {
+      font-size: fs(base);
+    }
+  }
+
+  &__list {
+    @include flex(column, flex-start, flex-start, space(2));
+  }
+
+  &__link {
+    font-size: fs(sm);
+    @include transition(color);
+
+    &:hover {
+      color: $color-primary;
+    }
+
+    &--soon {
+      cursor: default;
+
+      &:hover {
+        color: $color-text-footer;
+      }
+    }
+  }
+
+  &__bottom {
+    @include flex(column, flex-start, center, space(3));
+    padding-top: space(6);
+    border-top: 1px solid alpha($color-surface, 0.7);
+    font-size: fs(sm);
+    text-align: center;
+
+    @include media-up(md) {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    @include media-up(lg) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__copyright {
+    order: 3;
+
+    @include media-up(md) {
+      order: 0;
+    }
+  }
+
+  &__contact {
+    font-style: normal;
+  }
+
+  &__email {
+    color: $color-text;
+    font-weight: $weight-medium;
+  }
+
+  &__legal {
+    @include flex(row, center, center, space(4));
+    flex-wrap: wrap;
+  }
+}

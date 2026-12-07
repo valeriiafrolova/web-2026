@@ -1,4 +1,3 @@
-// Topic 5 — Online IT Courses Catalog (json-server, see api/API_MAP.md)
 export const endpoints = {
   courses: "/topic5/courses",
   course: (id) => `/topic5/courses/${id}`,

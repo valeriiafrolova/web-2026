@@ -1,10 +1,3 @@
-/**
- * Reports user-visible strings in the generated HTML that have no i18n key.
- * Course/instructor/review records come from the dataset (courses.json, content.json -> API in LR4)
- * and are intentionally not translated, so they are listed in IGNORE below.
- *
- * Usage: npm run check:i18n
- */
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -28,7 +21,6 @@ collect(content.levels);
 collect(content.homeTestimonials);
 collect(content.courseDetails);
 
-// Not translatable: brand names, e-mail addresses and HTML entities used as glyphs (&times; &copy; ...)
 const BRANDS = new Set(["Instagram", "Discord", "TikTok", "YouTube", "LinkedIn", "Telegram"]);
 collect(content.popularSearches);
 const translatable = (text) => {

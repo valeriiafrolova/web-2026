@@ -1,0 +1,214 @@
+@use '../abstracts' as *;
+
+%control {
+  width: 100%;
+  min-height: rem(48);
+  padding: space(2) space(4);
+  border: 1px solid $color-border-input;
+  border-radius: radius(md);
+  background-color: $color-surface;
+  color: $color-text;
+  @include transition(border-color, box-shadow);
+
+  &::placeholder {
+    color: $color-text-muted;
+    opacity: 1;
+  }
+
+  &:hover {
+    border-color: $color-primary;
+  }
+
+  &:focus-visible {
+    border-color: $color-primary;
+    outline: 0;
+    box-shadow: 0 0 0 3px alpha($color-primary, 0.2);
+  }
+}
+
+@mixin input-icon($name) {
+  padding-left: rem(44);
+  background: icon-color($name, $color-text-muted) no-repeat rem(14) center / rem(20);
+}
+
+.field {
+  @include flex(column, flex-start, stretch, space(2));
+
+  &__label {
+    @include text-style(fs(sm), 1.4, $weight-medium);
+  }
+
+  &__input {
+    @extend %control;
+
+    &:user-invalid {
+      border-color: $color-danger;
+    }
+
+    &--name {
+      @include input-icon('user');
+    }
+
+    &--email {
+      @include input-icon('mail');
+    }
+
+    &--phone {
+      @include input-icon('phone');
+    }
+
+    &--promo {
+      @include input-icon('tag');
+    }
+  }
+
+  &__hint {
+    color: $color-text-muted;
+    font-size: fs(xs);
+  }
+
+  &__error {
+    color: $color-danger;
+    font-size: fs(xs);
+  }
+}
+
+.select {
+  @extend %control;
+  appearance: none;
+  padding-inline-end: rem(44);
+  background: $color-surface icon-color('chevron-down', $color-text) no-repeat calc(100% - #{rem(16)}) center / rem(18);
+  cursor: pointer;
+}
+
+.checkbox,
+.radio {
+  appearance: none;
+  display: inline-grid;
+  flex: none;
+  place-content: center;
+  width: rem(20);
+  height: rem(20);
+  margin: 0;
+  border: 1.5px solid $color-border-input;
+  background: $color-surface;
+  cursor: pointer;
+  @include transition(background-color, border-color);
+
+  &:hover {
+    border-color: $color-primary;
+  }
+
+  &:checked {
+    border-color: transparent;
+    @include brand-gradient(135deg);
+  }
+}
+
+.checkbox {
+  border-radius: 6px;
+
+  &::before {
+    @include icon('check', rem(14));
+    color: $color-on-primary;
+    transform: scale(0);
+    @include transition(transform);
+  }
+
+  &:checked::before {
+    transform: scale(1);
+  }
+}
+
+.radio {
+  border-radius: 50%;
+
+  &::before {
+    content: '';
+    width: rem(8);
+    height: rem(8);
+    border-radius: 50%;
+    background: $color-on-primary;
+    transform: scale(0);
+    @include transition(transform);
+  }
+
+  &:checked::before {
+    transform: scale(1);
+  }
+}
+
+.checkbox-field {
+  @include flex(row, flex-start, center, space(3));
+
+  &__label {
+    font-size: fs(base);
+    cursor: pointer;
+  }
+}
+
+.range {
+  position: relative;
+  height: rem(24);
+
+  &__input {
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background: transparent;
+    pointer-events: none;
+
+    &::-webkit-slider-runnable-track {
+      height: rem(6);
+      border-radius: radius(pill);
+      background: alpha($color-primary, 0.15);
+    }
+
+    &::-moz-range-track {
+      height: rem(6);
+      border-radius: radius(pill);
+      background: alpha($color-primary, 0.15);
+    }
+
+    &::-webkit-slider-thumb {
+      appearance: none;
+      width: rem(20);
+      height: rem(20);
+      margin-top: rem(-7);
+      border: 2px solid $color-primary;
+      border-radius: 50%;
+      background: $color-surface;
+      box-shadow: $shadow-card;
+      pointer-events: auto;
+      cursor: grab;
+    }
+
+    &::-moz-range-thumb {
+      width: rem(16);
+      height: rem(16);
+      border: 2px solid $color-primary;
+      border-radius: 50%;
+      background: $color-surface;
+      pointer-events: auto;
+      cursor: grab;
+    }
+
+    &--max::-webkit-slider-runnable-track,
+    &--max::-moz-range-track {
+      background: transparent;
+    }
+  }
+
+  &__values {
+    @include flex(row, space-between, center);
+    margin-top: space(3);
+    color: $color-text-muted;
+  }
+
+  &__value {
+    font-size: fs(sm);
+  }
+}

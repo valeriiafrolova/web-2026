@@ -1,0 +1,1 @@
+{"version":3,"file":"main-BXBNyJAA.js","sources":["../../src/js/main.js"],"sourcesContent":["import \"../styles/main.scss\";\n\ndocument.documentElement.classList.add(\"js\");\n"],"names":[],"mappings":"ssBAEA,SAAS,gBAAgB,UAAU,IAAI,IAAI"}

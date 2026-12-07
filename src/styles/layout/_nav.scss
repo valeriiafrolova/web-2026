@@ -1,0 +1,48 @@
+@use '../abstracts' as *;
+
+.nav {
+  &__list {
+    @include flex(row, flex-start, center, space(1));
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  &__item {
+    flex: none;
+  }
+
+  &__link {
+    @include flex(row, center, center);
+    min-height: rem(40);
+    padding-inline: space(4);
+    border-radius: radius(pill);
+    color: $color-text;
+    @include text-style(fs(sm), 1.2, $weight-medium);
+    @include transition(background-color, color);
+
+    &:hover {
+      color: $color-primary;
+    }
+
+    &--active,
+    &--active:hover {
+      @include brand-gradient;
+      color: $color-on-primary;
+    }
+
+    @include media-up(md) {
+      padding-inline: space(4);
+      font-size: fs(base);
+
+      &--active,
+      &--active:hover {
+        background: none;
+        color: $color-primary;
+      }
+    }
+
+    @include media-up(lg) {
+      padding-inline: space(5);
+    }
+  }
+}

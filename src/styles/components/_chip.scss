@@ -1,0 +1,40 @@
+@use '../abstracts' as *;
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: rem(36);
+  padding: space(1) space(4);
+  border-radius: radius(pill);
+  background: $color-surface;
+  box-shadow: $shadow-pill;
+  color: $color-text;
+  @include text-style(fs(sm), 1.2, $weight-medium);
+  @include transition(background-color, color);
+
+  &:hover {
+    background: $color-surface-alt;
+    color: $color-primary;
+  }
+}
+
+.chip {
+  @include flex(row, flex-start, center, space(2));
+  min-height: rem(36);
+  padding: space(1) space(3) space(1) space(4);
+  border: 1px solid alpha($color-primary, 0.2);
+  border-radius: radius(pill);
+  background: $color-surface-alt;
+  color: $color-primary;
+  @include text-style(fs(sm), 1.2, $weight-medium);
+  cursor: pointer;
+  @include transition(background-color);
+
+  &::after {
+    @include icon('close', rem(14));
+  }
+
+  &:hover {
+    background: alpha($color-primary, 0.18);
+  }
+}

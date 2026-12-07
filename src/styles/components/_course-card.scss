@@ -1,0 +1,108 @@
+@use '../abstracts' as *;
+
+.course-card {
+  @include flex(column);
+  width: 100%;
+  padding: space(2) space(2) 0;
+  overflow: hidden;
+  border: 1.5px solid $color-primary;
+  border-radius: radius(lg);
+  background: $color-surface;
+  @include transition(transform, box-shadow);
+
+  &:hover {
+    box-shadow: $shadow-lifted;
+    transform: translateY(-4px);
+  }
+
+  &__media {
+    display: block;
+    overflow: hidden;
+    border-radius: radius(md);
+  }
+
+  &__media-img {
+    width: 100%;
+    aspect-ratio: 344 / 184;
+    object-fit: cover;
+  }
+
+  &__body {
+    @include flex(column, flex-start, flex-start, space(3));
+    flex: 1;
+    padding: space(4) space(2) 0;
+  }
+
+  &__category {
+    --badge-color: #{$color-primary};
+  }
+
+  &__title {
+    @include text-style(rem(22), 1.25, $weight-semibold);
+  }
+
+  &__description {
+    color: $color-text-muted;
+  }
+
+  &__author {
+    @include flex(row, flex-start, center, space(2));
+    margin-top: auto;
+    font-size: fs(sm);
+    font-weight: $weight-medium;
+  }
+
+  &__meta {
+    @include flex(row, flex-start, center, space(4));
+    flex-wrap: wrap;
+    color: $color-text-muted;
+    font-size: fs(sm);
+  }
+
+  &__meta-item {
+    @include flex(row, flex-start, center, space(1));
+
+    &--rating {
+      color: $color-text;
+      font-weight: $weight-medium;
+
+      &::before {
+        @include icon('star', rem(14));
+        color: $color-warning;
+      }
+    }
+
+    &--lessons::before {
+      @include icon('book', rem(16));
+    }
+
+    &--duration::before {
+      @include icon('clock', rem(16));
+    }
+  }
+
+  &__footer {
+    @include flex(row, space-between, center, space(3));
+    padding: space(4) space(2);
+  }
+
+  &__link {
+    @include flex(row, flex-start, center, space(1));
+    color: $color-primary;
+    font-size: fs(sm);
+    font-weight: $weight-medium;
+
+    &::after {
+      @include icon('arrow-right', rem(14));
+    }
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+
+  &__price {
+    @include text-style(fs(xxl), 1.2, $weight-bold);
+  }
+}

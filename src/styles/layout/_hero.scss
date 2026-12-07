@@ -1,0 +1,286 @@
+@use '../abstracts' as *;
+
+@mixin hero-frame {
+  @include glow-surface;
+  margin: space(2) space(2) 0;
+  border-radius: radius(xl);
+
+  @include media-up(md) {
+    margin: space(5) space(6) 0;
+    border-radius: radius(xxl);
+  }
+}
+
+.hero {
+  @include hero-frame;
+
+  &__inner {
+    @include container;
+    @include flex(column, flex-start, center, space(5));
+    padding-block: rem(150) space(10);
+    text-align: center;
+    @include animate(slide-up);
+
+    @include media-up(md) {
+      padding-block: rem(170) space(16);
+    }
+
+    @include media-up(lg) {
+      padding-block: rem(178) rem(150);
+    }
+  }
+
+  &__eyebrow {
+    @include flex(row, center, center, space(2));
+    padding: space(1) space(3);
+    border: 1px solid $color-primary;
+    border-radius: radius(pill);
+    background: alpha($color-surface, 0.6);
+    color: $color-primary;
+    @include text-style(fs(xs), 1.4, $weight-medium);
+
+    &::before {
+      content: '';
+      width: rem(6);
+      height: rem(6);
+      border-radius: 50%;
+      background: $color-primary;
+    }
+  }
+
+  &__title {
+    letter-spacing: -0.03em;
+  }
+
+  &__title-line {
+    display: block;
+  }
+
+  &__text {
+    max-width: rem(720);
+    color: $color-text-on-glow;
+    font-size: fs(base);
+
+    @include media-up(md) {
+      font-size: fs(md);
+    }
+  }
+
+  &__search {
+    width: 100%;
+    max-width: rem(640);
+    margin-top: space(2);
+  }
+
+  &__popular {
+    @include flex(column, flex-start, center, space(3));
+
+    @include media-up(md) {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  &__popular-label {
+    color: $color-text-on-glow;
+    font-size: fs(sm);
+  }
+
+  &__tags {
+    @include flex(row, center, center, space(2));
+    flex-wrap: wrap;
+  }
+}
+
+.page-hero {
+  @include hero-frame;
+
+  &__inner {
+    @include container;
+    @include flex(column, flex-start, flex-start, space(4));
+    padding-block: rem(150) space(8);
+    @include animate(slide-up);
+
+    @include media-up(md) {
+      padding-block: rem(140) space(10);
+    }
+
+    @include media-up(lg) {
+      padding-block: rem(130) space(10);
+    }
+  }
+
+  &__title {
+    @include text-style(rem(36), 1.1, $weight-bold);
+
+    @include media-up(md) {
+      font-size: rem(44);
+    }
+
+    @include media-up(lg) {
+      font-size: fs(display);
+    }
+  }
+
+  &__text {
+    max-width: rem(660);
+    color: $color-text-on-glow;
+    font-size: fs(base);
+
+    @include media-up(md) {
+      font-size: fs(md);
+    }
+  }
+}
+
+.course-hero {
+  @include hero-frame;
+
+  &__inner {
+    @include container($container-narrow);
+    display: grid;
+    grid-template-areas:
+      'crumbs'
+      'preview'
+      'content';
+    gap: space(5);
+    padding-block: rem(150) space(8);
+    @include animate(slide-up);
+
+    @include media-up(md) {
+      padding-block: rem(140) space(10);
+    }
+
+    @include media-up(lg) {
+      grid-template-areas:
+        'crumbs crumbs'
+        'content preview';
+      grid-template-columns: minmax(0, 1fr) rem(482);
+      column-gap: space(10);
+      align-items: start;
+      padding-block: rem(130) space(12);
+    }
+  }
+
+  &__breadcrumbs {
+    grid-area: crumbs;
+  }
+
+  &__content {
+    @include flex(column, flex-start, flex-start, space(4));
+    grid-area: content;
+  }
+
+  &__badges {
+    @include flex(row, flex-start, center, space(2));
+    flex-wrap: wrap;
+  }
+
+  &__title {
+    @include text-style(rem(36), 1.1, $weight-bold);
+
+    @include media-up(md) {
+      font-size: fs(display);
+    }
+  }
+
+  &__text {
+    max-width: rem(600);
+    color: $color-text-on-glow;
+    font-size: fs(base);
+
+    @include media-up(md) {
+      font-size: fs(md);
+    }
+  }
+
+  &__meta {
+    @include flex(row, flex-start, center, space(2) space(5));
+    flex-wrap: wrap;
+    color: $color-text-on-glow;
+    font-size: fs(sm);
+  }
+
+  &__meta-item {
+    @include flex(row, flex-start, center, space(2));
+
+    &--rating {
+      color: $color-text;
+    }
+
+    &--students::before {
+      @include icon('users', rem(16));
+    }
+
+    &--updated::before {
+      @include icon('calendar', rem(16));
+    }
+  }
+
+  &__stars {
+    color: $color-warning;
+    letter-spacing: 0.1em;
+  }
+
+  &__author {
+    @include flex(row, flex-start, center, space(3));
+    font-size: fs(sm);
+  }
+
+  &__author-text {
+    @include flex(row, flex-start, baseline, 0 space(1));
+    flex-wrap: wrap;
+  }
+
+  &__author-link {
+    color: $color-text;
+    font-weight: $weight-medium;
+  }
+
+  &__author-role {
+    flex: 1 0 100%;
+    color: $color-text-on-glow;
+    font-size: fs(xs);
+  }
+
+  &__preview {
+    position: relative;
+    grid-area: preview;
+  }
+
+  &__media {
+    display: block;
+    overflow: hidden;
+    border-radius: radius(lg);
+  }
+
+  &__media-img {
+    width: 100%;
+    aspect-ratio: 344 / 184;
+    object-fit: cover;
+  }
+
+  &__preview-button {
+    @include flex(row, flex-start, center, space(3));
+    position: absolute;
+    inset: auto auto space(2) space(2);
+    padding: space(2) space(5) space(2) space(2);
+    border: 0;
+    border-radius: radius(pill);
+    background: $color-surface;
+    box-shadow: $shadow-pill;
+    color: $color-text;
+    @include text-style(fs(sm), 1.2, $weight-medium);
+    cursor: pointer;
+
+    &::before {
+      content: '';
+      width: rem(36);
+      height: rem(36);
+      border-radius: 50%;
+      background:
+        icon-color('play-circle', $color-on-primary) center / rem(20) no-repeat,
+        linear-gradient(135deg, $color-primary, $color-primary-end);
+    }
+  }
+}

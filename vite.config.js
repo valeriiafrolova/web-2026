@@ -6,7 +6,7 @@ const srcDir = resolve(dirname(fileURLToPath(import.meta.url)), "src");
 
 export default defineConfig({
   root: srcDir,
-  // Relative base keeps asset paths working on GitHub Pages (/<repo>/ sub-folder)
+
   base: "./",
   server: { port: 5173, open: true },
   preview: { port: 4173 },

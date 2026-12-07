@@ -1,0 +1,96 @@
+@use '../abstracts' as *;
+
+.module {
+  --chevron-angle: 0deg;
+  overflow: hidden;
+  border: 1px solid $color-border;
+  border-radius: radius(md);
+  background: $color-surface;
+  @include transition(border-color);
+
+  &[open] {
+    --chevron-angle: 180deg;
+    --title-color: #{$color-primary};
+    border-color: alpha($color-primary, 0.4);
+  }
+
+  &__summary {
+    @include flex(row, flex-start, center, space(4));
+    min-height: rem(60);
+    padding: space(4) space(5);
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      @include icon('chevron-down', rem(18));
+      transform: rotate(var(--chevron-angle));
+      @include transition(transform);
+    }
+  }
+
+  &__title {
+    flex: 1;
+    color: var(--title-color, #{$color-text});
+    @include text-style(fs(base), 1.4, $weight-semibold);
+    letter-spacing: 0;
+  }
+
+  &__meta {
+    color: $color-text-muted;
+    font-size: fs(sm);
+    text-align: right;
+  }
+
+  &__lessons,
+  &__description {
+    @include animate(fade-in, base);
+  }
+
+  &__description {
+    padding: 0 space(5) space(5) rem(58);
+    color: $color-text-muted;
+    font-size: fs(sm);
+  }
+
+  &__lessons {
+    width: 100%;
+    margin-bottom: space(2);
+  }
+}
+
+.lessons {
+  &__title,
+  &__access,
+  &__duration {
+    padding: space(3) space(2);
+    font-size: fs(sm);
+    vertical-align: middle;
+  }
+
+  &__title {
+    padding-left: rem(58);
+    font-weight: $weight-regular;
+    text-align: left;
+
+    &::before {
+      @include icon('play-circle', rem(18));
+      margin: 0 space(3) rem(-4) rem(-30);
+      color: $color-primary;
+    }
+  }
+
+  &__access {
+    text-align: right;
+  }
+
+  &__duration {
+    padding-right: space(5);
+    color: $color-text-muted;
+    text-align: right;
+    white-space: nowrap;
+  }
+}

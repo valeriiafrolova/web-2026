@@ -1,0 +1,11 @@
+@use '../abstracts' as *;
+
+.logo {
+  display: inline-flex;
+  flex: none;
+
+  &__img {
+    width: rem(120);
+    height: auto;
+  }
+}

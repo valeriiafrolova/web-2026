@@ -1,0 +1,32 @@
+@use '../abstracts' as *;
+
+.tabs {
+  border-bottom: 1px solid $color-border;
+
+  &__list {
+    @include flex(row, flex-start, stretch, space(2));
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  &__link {
+    @include flex(row, center, center);
+    min-height: rem(48);
+    margin-bottom: -1px;
+    padding-inline: space(4);
+    border-bottom: 2px solid transparent;
+    color: $color-text-muted;
+    font-weight: $weight-semibold;
+    white-space: nowrap;
+    @include transition(color);
+
+    &:hover {
+      color: $color-primary;
+    }
+
+    &--active {
+      border-bottom-color: $color-primary;
+      color: $color-primary;
+    }
+  }
+}

@@ -3,6 +3,65 @@
 Навчальний проєкт з дисципліни «Веб-технології та веб-дизайн».
 **Тема №5 — Online IT Courses Catalog.** Збірка: **Vite**. Дані для ЛР 4: `json-server` (`/topic5/...`).
 
+## ЛР 3 — SCSS, адаптив, архітектура 7-1
+
+Візуальне оформлення макета з ЛР 1 (Figma-дизайн: десктоп 1440 px та мобільна розкладка 360 px) засобами SCSS. Вихідні файли — `src/styles/`, підключаються в `src/js/main.js` (`import "../styles/main.scss"`). Розмітка з ЛР 2 не змінювалась: стилі написані під її BEM-класи.
+
+### Структура стилів
+
+```
+src/styles/
+├── main.scss              лише @use, жодного правила
+├── abstracts/             нічого не компілюється в CSS самостійно
+│   ├── _index.scss        @forward variables / icons / functions / mixins
+│   ├── _variables.scss    токени з Figma: кольори, шрифти, брейкпоінти, spacing, radius, тіні, motion
+│   ├── _icons.scss        набір іконок макета (Lucide, 1.75px) як SVG-фрагменти
+│   ├── _functions.scss    rem(), tint(), shade(), alpha(), space(), fs(), radius(), icon()
+│   └── _mixins.scss       media-up, container, flex, grid, text-style, row/col, brand-gradient, glow-surface, icon, ...
+├── base/                  fonts (Inter), reset, typography, animations, utilities, print
+├── components/            button, badge, input, course-card, filters, pricing, ... (по партіалу на блок)
+├── layout/                page, grid, header, nav, hero, footer
+├── pages/                 home, courses, details, enrollment (лише розкладка секцій сторінки)
+├── themes/                _default.scss (світла тема)
+└── vendors/               порожньо: сторонніх стилів немає
+```
+
+### Токени з макета
+
+- Кольори: фон `#f8fafc`, текст `#0f172a`, бренд-градієнт індиго → синій, м'які поверхні `#eef0fe`, лілово-блакитне «сяйво» hero та футера. Значення знято з макета (`DESIGN/*.png`), а там, де макет не проходив контраст 4.5:1, трохи затемнено (кінець градієнта кнопок `#2b6edf` замість `#4e90f4`).
+- Шрифт — Inter (variable, латиниця + кирилиця), підключений локально через `@font-face` у `base/_fonts.scss`; файли у `src/assets/fonts/`.
+- Іконки з Components / Icons: 31 іконка набору у `abstracts/_icons.scss`; функція `icon('name')` збирає `data:image/svg+xml` для `mask-image`, тому іконка бере колір з `currentColor` (міксин `icon`). Для іконок усередині `input` — `icon-color()` (`background-image`). Додаткових HTTP-запитів немає.
+- Зображення курсів і логотип — з ЛР 2 (ті самі файли макета), без змін.
+
+### Що виконано
+
+**Обов'язкова частина (6 б.)**
+- 7-1: усі сім папок + `main.scss` з одними `@use`; `@use` / `@forward`, без `@import`.
+- BEM: селектори плоскі, у жодному немає двох класів (перевірено по скомпільованому CSS); вкладеність через `&__elem` / `&--mod`.
+- Змінні: у `components`, `layout`, `pages` немає літеральних HEX-кодів і «магічних» відступів — лише токени (`space(4)`, `$color-primary`, `radius(md)`).
+- Міксини: `media-up`, `container`, `flex`, `grid`, `text-style`, `section-y`, `card-surface`, `brand-gradient`, `glow-surface`, `focus-ring`, `icon`. Функції: `rem`, `tint`, `shade` (через `color.mix`), `alpha`, `icon`.
+- Адаптив mobile first (лише `min-width`): базові правила для 360 px (мобільний макет), `768px` (`md`), `1280px` (`lg`, десктоп 1440 px). Перевірено на 360 / 768 / 1440 px: горизонтального скролу немає.
+- Responsive images: розмітка `picture` + webp + `srcset` з ЛР 2; у CSS зафіксовані пропорції (`aspect-ratio` + `object-fit`), тому зсуву макета немає.
+- Доступність: видимий `:focus-visible` на всіх інтерактивних елементах, `prefers-reduced-motion`, контраст тексту ≥ 4.5:1 (перевірено для пар токенів).
+
+**Додаткова частина (до 10 б.)**
+- Utility-класи (`base/_utilities.scss`): `mt-*`, `mb-*`, `p-*` зі шкали spacing, `is-hidden`, `u-visually-hidden`, `u-hide-md-up`, `u-hide-lg-up`.
+- Print-стилі (`base/_print.scss`): ховаються шапка, підвал, фільтри, пагінація; URL посилань виводяться після тексту.
+- Система анімацій (`base/_animations.scss`): `@keyframes fade-in`, `slide-up`, `slide-in`; класи `is-appearing`, `is-fading`, `is-sliding`; міксини `transition` і `animate`. Анімуються `opacity` і `transform` (плюс колір фону та тінь інтерактивних елементів).
+
+**Бонус (до 12 б.)**
+- Власний грід-міксин `row($gutter)` / `col($span, $total, $gutter)` з підтримкою gutters (`abstracts/_mixins.scss`). Використовується в `layout/_grid.scss` (`.card-list`) та в `pages/_home.scss` (категорії, відгуки).
+
+> Бургер-меню, випадна панель фільтрів і слайдер відгуків (точки) потребують JS — це ЛР 4. До того часу на мобільному меню показано рядком під логотипом, панель фільтрів завжди відкрита, а кнопки-перемикачі приховані через CSS. Відгуки на мобільному гортаються свайпом (`scroll-snap`).
+
+### Перевірка
+
+```bash
+npm run lint          # ESLint + stylelint (stylelint-config-standard-scss + stylelint-order)
+npm run lint:styles   # лише stylelint
+npm run build:css     # компіляція main.scss -> dist/main.css (стиснутий)
+```
+
 ## ЛР 2 — HTML-розмітка та семантика
 
 | Сторінка | Файл | Шаблон EJS |
@@ -40,7 +99,7 @@
 - Заготовка клієнтського модуля `src/js/core/i18n.js` (`t`, `applyTranslations`, `setLanguage`) — перемикач мови не реалізовано, як і вимагає завдання.
 - Не перекладаються дані з набору (курси, категорії, рівні, відгуки, модулі й уроки): у ЛР 4 вони приходять з json-server. Також не перекладаються бренди, e-mail і символи-глифи.
 
-Стилів немає (ЛР 3), інлайнових стилів немає, класи — за BEM. Службові класи: `u-visually-hidden` (приховано візуально, доступно скрінрідеру), `skip-link`.
+Інлайнових стилів немає, класи — за BEM. Службові класи: `u-visually-hidden` (приховано візуально, доступно скрінрідеру), `skip-link`.
 
 ## Структура
 
@@ -59,8 +118,8 @@ src/
     logo/               логотип 1x/2x (png + webp)
     social/             іконки соцмереж
   js/                   main.js + api/ core/ (для ЛР 4)
-  styles/               SCSS 7-1 (для ЛР 3)
-eslint.config.js, .editorconfig, vite.config.js
+  styles/               SCSS 7-1 (ЛР 3)
+eslint.config.js, .stylelintrc.json, .editorconfig, vite.config.js
 ```
 
 ## Команди

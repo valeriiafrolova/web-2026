@@ -1,0 +1,22 @@
+@use '../abstracts' as *;
+
+.avatar {
+  @include flex(row, center, center);
+  flex: none;
+  width: rem(44);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  @include brand-gradient(135deg);
+  color: $color-on-primary;
+  @include text-style(fs(sm), 1, $weight-semibold);
+
+  &--sm {
+    width: rem(24);
+    font-size: rem(9);
+  }
+
+  &--lg {
+    width: rem(72);
+    font-size: fs(xl);
+  }
+}

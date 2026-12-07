@@ -1,0 +1,62 @@
+@use '../abstracts' as *;
+
+.rating-table {
+  width: 100%;
+
+  &__stars,
+  &__bar,
+  &__percent {
+    padding-block: space(1);
+    font-size: fs(xs);
+  }
+
+  &__stars {
+    padding-right: space(3);
+    font-weight: $weight-medium;
+    text-align: left;
+    white-space: nowrap;
+
+    span[aria-hidden] {
+      color: $color-warning;
+    }
+  }
+
+  &__bar {
+    width: 100%;
+  }
+
+  &__percent {
+    padding-left: space(3);
+    color: $color-text-muted;
+    text-align: right;
+  }
+
+  &__meter {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: rem(6);
+    border: 0;
+    border-radius: radius(pill);
+    background: $color-border;
+
+    &::-webkit-meter-bar {
+      height: rem(6);
+      border: 0;
+      border-radius: radius(pill);
+      background: $color-border;
+    }
+
+    &::-webkit-meter-optimum-value,
+    &::-webkit-meter-suboptimum-value,
+    &::-webkit-meter-even-less-good-value {
+      border-radius: radius(pill);
+      @include brand-gradient;
+    }
+
+    &::-moz-meter-bar {
+      border-radius: radius(pill);
+      @include brand-gradient;
+    }
+  }
+}

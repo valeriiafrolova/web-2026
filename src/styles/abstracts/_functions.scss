@@ -1,6 +1,88 @@
-// _functions.scss
-@use "sass:math";
+@use 'sass:math';
+@use 'sass:map';
+@use 'sass:color';
+@use 'sass:string';
+@use 'variables' as v;
+@use 'icons' as i;
 
-@function rem($px, $base: 16) {
-  @return math.div($px, $base) * 1rem;
+@function rem($px) {
+  @if $px == 0 {
+    @return 0;
+  }
+
+  @if math.is-unitless($px) {
+    $px: $px * 1px;
+  }
+
+  @return math.div($px, v.$base-font-size) * 1rem;
+}
+
+@function tint($c, $amount) {
+  @return color.mix(#fff, $c, $amount);
+}
+
+@function shade($c, $amount) {
+  @return color.mix(#000, $c, $amount);
+}
+
+@function alpha($c, $value) {
+  @return color.change($c, $alpha: $value);
+}
+
+@function space($key) {
+  @if not map.has-key(v.$space, $key) {
+    @error 'Unknown space token: #{$key}';
+  }
+
+  @return rem(map.get(v.$space, $key));
+}
+
+@function fs($key) {
+  @if not map.has-key(v.$font-sizes, $key) {
+    @error 'Unknown font size token: #{$key}';
+  }
+
+  @return rem(map.get(v.$font-sizes, $key));
+}
+
+@function radius($key) {
+  @if not map.has-key(v.$radius, $key) {
+    @error 'Unknown radius token: #{$key}';
+  }
+
+  @return map.get(v.$radius, $key);
+}
+
+@function duration($key) {
+  @return map.get(v.$duration, $key);
+}
+
+@function str-replace($string, $search, $replace) {
+  $index: string.index($string, $search);
+
+  @if $index {
+    $before: string.slice($string, 1, $index - 1);
+    $after: string.slice($string, $index + string.length($search));
+
+    @return $before + $replace + str-replace($after, $search, $replace);
+  }
+
+  @return $string;
+}
+
+@function icon($name, $color: black, $stroke: 1.75) {
+  @if not map.has-key(i.$icons, $name) {
+    @error 'Unknown icon: #{$name}';
+  }
+
+  $open: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#{str-replace(#{$color}, '#', '%23')}' stroke-width='#{$stroke}' stroke-linecap='round' stroke-linejoin='round'>";
+  $svg: $open + map.get(i.$icons, $name) + '</svg>';
+  $svg: str-replace($svg, '<', '%3C');
+  $svg: str-replace($svg, '>', '%3E');
+
+  @return url('data:image/svg+xml,#{$svg}');
+}
+
+@function icon-color($name, $color, $stroke: 1.75) {
+  @return icon($name, $color, $stroke);
 }

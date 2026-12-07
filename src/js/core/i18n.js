@@ -1,10 +1,3 @@
-// i18n groundwork (LR2 bonus). The UI is English-only, but every text node and
-// text attribute is already marked with a key in the HTML:
-//   data-i18n="home.heroLine1"                 -> element text
-//   data-i18n-placeholder / -aria-label / -alt / -title / -content="key" -> attributes
-//   data-i18n-vars='{"count":24}'              -> values for {count} placeholders
-// The dictionary lives in src/i18n/<lang>.json. A language switcher is not part of LR2:
-// adding one later means importing another dictionary and calling applyTranslations().
 import en from "../../i18n/en.json";
 
 const dictionaries = { en };

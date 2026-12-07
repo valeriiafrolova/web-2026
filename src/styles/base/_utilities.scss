@@ -1,0 +1,19 @@
+@use '../abstracts' as *;
+@use 'sass:map';
+
+@each $key in map.keys($space) {
+  .mt-#{$key} { margin-top: space($key) !important; }
+  .mb-#{$key} { margin-bottom: space($key) !important; }
+  .p-#{$key} { padding: space($key) !important; }
+}
+
+.is-hidden { display: none !important; }
+.u-visually-hidden { @include visually-hidden; }
+
+@each $bp in (md, lg) {
+  .u-hide-#{$bp}-up {
+    @include media-up($bp) {
+      display: none !important;
+    }
+  }
+}

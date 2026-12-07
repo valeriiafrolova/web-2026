@@ -1,21 +1,158 @@
-// _mixins.scss
-@mixin container($max: 1200px) {
+@use 'sass:math';
+@use 'sass:map';
+@use 'variables' as v;
+@use 'functions' as f;
+
+@mixin media-up($bp) {
+  $value: map.get(v.$breakpoints, $bp);
+
+  @if not $value {
+    @error 'Unknown breakpoint: #{$bp}';
+  }
+
+  @media (min-width: $value) {
+    @content;
+  }
+}
+
+@mixin container($max: v.$container-max) {
   width: 100%;
   max-width: $max;
   margin-inline: auto;
-  padding-inline: 16px;
+  padding-inline: v.$gutter-sm;
+
+  @include media-up(md) {
+    padding-inline: v.$gutter-md;
+  }
+
+  @include media-up(lg) {
+    padding-inline: v.$gutter-lg;
+  }
 }
 
-@mixin flex-center($gap: 8px) {
+@mixin flex($dir: row, $justify: flex-start, $align: stretch, $gap: 0) {
   display: flex;
-  align-items: center;
+  flex-direction: $dir;
+  justify-content: $justify;
+  align-items: $align;
   gap: $gap;
 }
 
-@mixin respond($breakpoint) {
-  @if $breakpoint == md {
-    @media (min-width: 768px) { @content; }
-  } @else if $breakpoint == lg {
-    @media (min-width: 1280px) { @content; }
+@mixin grid($columns: 1fr, $gap: 0) {
+  display: grid;
+  grid-template-columns: $columns;
+  gap: $gap;
+}
+
+@mixin section-y {
+  padding-block: f.space(10);
+
+  @include media-up(md) {
+    padding-block: f.space(12);
   }
+
+  @include media-up(lg) {
+    padding-block: f.space(16);
+  }
+}
+
+@mixin row($gutter: v.$gutter-md) {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline: -#{math.div($gutter, 2)};
+  row-gap: $gutter;
+}
+
+@mixin col($span, $total: 12, $gutter: v.$gutter-md) {
+  flex: 0 0 math.percentage(math.div($span, $total));
+  max-width: math.percentage(math.div($span, $total));
+  padding-inline: math.div($gutter, 2);
+}
+
+@mixin text-style($size, $lh: 1.5, $weight: 400) {
+  font-size: $size;
+  line-height: $lh;
+  font-weight: $weight;
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@mixin card-surface($radius: lg) {
+  background: v.$color-surface;
+  border: 1px solid v.$color-border;
+  border-radius: f.radius($radius);
+  box-shadow: v.$shadow-card;
+}
+
+@mixin brand-gradient($angle: 100deg) {
+  background-image: linear-gradient($angle, v.$color-primary 0%, v.$color-primary-end 100%);
+}
+
+@mixin glow-surface {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 42%, #fff 0%, rgb(255 255 255 / 0%) 100%),
+    linear-gradient(180deg, v.$glow-top 0%, v.$glow-mid 62%, v.$glow-bottom 100%);
+  color: v.$color-text;
+}
+
+@mixin focus-ring {
+  outline: 2px solid var(--focus-ring, #{v.$color-primary});
+  outline-offset: 2px;
+}
+
+@mixin icon($name, $size: 20px) {
+  content: '';
+  display: inline-block;
+  flex: none;
+  width: $size;
+  height: $size;
+  background-color: currentcolor;
+  mask: f.icon($name) center / contain no-repeat;
+}
+
+@mixin icon-from-var($size: 20px) {
+  content: '';
+  display: inline-block;
+  flex: none;
+  width: $size;
+  height: $size;
+  background-color: currentcolor;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+@mixin category-modifiers {
+  @each $id, $name in v.$category-icons {
+    &--#{$id} {
+      --icon: #{f.icon($name)};
+    }
+  }
+}
+
+@mixin feature-modifiers {
+  @each $id, $name in v.$feature-icons {
+    &--#{$id} {
+      --icon: #{f.icon($name)};
+    }
+  }
+}
+
+@mixin transition($props...) {
+  transition-property: $props;
+  transition-duration: f.duration(base);
+  transition-timing-function: v.$easing;
+}
+
+@mixin animate($name, $speed: slow, $delay: 0s) {
+  animation: $name f.duration($speed) v.$easing $delay both;
 }

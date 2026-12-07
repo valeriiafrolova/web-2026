@@ -1,0 +1,101 @@
+@use '../abstracts' as *;
+
+.steps {
+  @include flex(row, space-between, flex-start, space(2));
+
+  &__item {
+    --step-line: #{$color-border};
+    --step-number-bg: #{$color-surface};
+    --step-number-color: #{$color-text-muted};
+    --step-number-border: #{$color-border};
+    position: relative;
+    display: grid;
+    flex: 1;
+    justify-items: center;
+    row-gap: space(1);
+    color: $color-text-muted;
+    text-align: center;
+
+    &:last-child {
+      flex: none;
+    }
+
+    &:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: rem(18);
+      left: calc(50% + #{rem(28)});
+      width: calc(100% - #{rem(56)});
+      height: 2px;
+      background: var(--step-line);
+    }
+
+    &--done {
+      --step-line: #{$color-primary};
+      --step-number-bg: #{$color-primary};
+      --step-number-color: #{$color-on-primary};
+      --step-number-border: transparent;
+      color: $color-text;
+    }
+
+    &--current {
+      --step-number-color: #{$color-primary};
+      --step-number-border: #{$color-primary};
+      color: $color-text;
+    }
+  }
+
+  &__number {
+    @include flex(row, center, center);
+    width: rem(36);
+    aspect-ratio: 1;
+    border: 1.5px solid var(--step-number-border);
+    border-radius: 50%;
+    background: var(--step-number-bg);
+    color: var(--step-number-color);
+    @include text-style(fs(sm), 1, $weight-medium);
+  }
+
+  &__title {
+    font-size: fs(sm);
+    font-weight: $weight-medium;
+  }
+
+  &__hint {
+    display: none;
+    color: $color-text-muted;
+    font-size: fs(xs);
+  }
+
+  @include media-up(md) {
+    &__item {
+      grid-template-columns: auto auto 1fr;
+      place-items: center start;
+      column-gap: space(3);
+      text-align: left;
+
+      &:not(:last-child)::after {
+        position: static;
+        grid-column: 3;
+        grid-row: 1 / span 2;
+        justify-self: stretch;
+        width: auto;
+        margin-inline: space(3);
+      }
+    }
+
+    &__number {
+      grid-row: span 2;
+    }
+
+    &__title,
+    &__hint {
+      grid-column: 2;
+    }
+
+    &__hint {
+      display: block;
+      grid-row: 2;
+    }
+  }
+}

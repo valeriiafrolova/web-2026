@@ -1,10 +1,3 @@
-/**
- * Renders EJS pages (src/views/pages/*.ejs) into static HTML files in src/.
- * Shared blocks (header, footer, course card, ...) live in src/views/partials.
- * Data for the templates comes from src/data/*.json.
- *
- * Usage: npm run build:html
- */
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,14 +13,6 @@ async function readJson(name) {
   return JSON.parse(raw);
 }
 
-/**
- * i18n helpers available in every template.
- * The dictionary src/i18n/en.json is the single source of truth for UI strings:
- *   t(key, vars)                 -> text from the dictionary ({name} placeholders)
- *   i18n(key, vars)              -> ' data-i18n="key"' (text nodes)
- *   i18nAttr(attr, key, vars)    -> 'attr="text" data-i18n-attr="key"' (placeholder, aria-label, alt, title, content)
- * A missing key stops the build, so markup and dictionary cannot drift apart.
- */
 function createI18n(dict) {
   const lookup = (key) => {
     const value = key.split(".").reduce((node, part) => (node ? node[part] : undefined), dict);

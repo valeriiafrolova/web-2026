@@ -1,0 +1,55 @@
+@use '../abstracts' as *;
+
+.feature {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: space(4);
+  align-items: start;
+  height: 100%;
+  padding: space(4);
+  border-radius: radius(lg);
+  background: $color-surface-soft;
+
+  &__icon {
+    @include flex(row, center, center);
+    grid-row: span 2;
+    width: rem(48);
+    aspect-ratio: 1;
+    border-radius: radius(md);
+    @include brand-gradient(135deg);
+    color: $color-on-primary;
+
+    &::before {
+      @include icon-from-var(rem(22));
+    }
+  }
+
+  &__title {
+    @include text-style(fs(md), 1.3, $weight-semibold);
+  }
+
+  &__text {
+    margin-top: space(1);
+    color: $color-text-muted;
+  }
+
+  @include media-up(md) {
+    display: block;
+    padding: 0;
+    background: none;
+
+    &__icon {
+      margin-bottom: space(5);
+    }
+
+    &__title {
+      font-size: fs(lg);
+    }
+
+    &__text {
+      margin-top: space(3);
+    }
+  }
+
+  @include feature-modifiers;
+}

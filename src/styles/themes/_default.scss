@@ -1,0 +1,16 @@
+@use '../abstracts' as *;
+
+:root {
+  color-scheme: light;
+
+  --focus-ring: #{$color-primary};
+}
+
+body {
+  background: $color-bg;
+  color: $color-text;
+}
+
+::selection {
+  background: alpha($color-primary, 0.2);
+}

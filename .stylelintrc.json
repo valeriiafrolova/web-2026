@@ -1,0 +1,41 @@
+{
+  "extends": [
+    "stylelint-config-standard-scss"
+  ],
+  "plugins": [
+    "stylelint-order"
+  ],
+  "rules": {
+    "selector-class-pattern": [
+      "^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
+      {
+        "message": "Class names must follow BEM: block__element--modifier"
+      }
+    ],
+    "selector-max-compound-selectors": 3,
+    "color-no-invalid-hex": true,
+    "scss/at-extend-no-missing-placeholder": true,
+    "order/order": [
+      "custom-properties",
+      "dollar-variables"
+    ],
+    "declaration-empty-line-before": null,
+    "at-rule-empty-line-before": [
+      "always",
+      {
+        "except": [
+          "blockless-after-same-name-blockless",
+          "first-nested"
+        ],
+        "ignore": [
+          "after-comment"
+        ],
+        "ignoreAtRules": [
+          "include",
+          "else"
+        ]
+      }
+    ],
+    "no-empty-source": null
+  }
+}

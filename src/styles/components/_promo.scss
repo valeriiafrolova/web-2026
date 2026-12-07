@@ -1,0 +1,22 @@
+@use '../abstracts' as *;
+
+.promo {
+  @include flex(column, flex-start, stretch, space(2));
+
+  &__label {
+    @include text-style(fs(sm), 1.4, $weight-medium);
+  }
+
+  &__row {
+    @include flex(row, flex-start, stretch, space(2));
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__button {
+    flex: none;
+  }
+}

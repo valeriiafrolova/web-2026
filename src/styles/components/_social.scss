@@ -1,0 +1,23 @@
+@use '../abstracts' as *;
+
+.social {
+  @include flex(row, flex-start, center, space(1));
+
+  &__link {
+    @include flex(row, center, center);
+    width: rem(32);
+    height: rem(32);
+    border-radius: 50%;
+    @include transition(background-color, transform);
+
+    &:hover {
+      background: alpha($color-primary, 0.12);
+      transform: translateY(-2px);
+    }
+  }
+
+  &__icon {
+    width: rem(20);
+    height: rem(20);
+  }
+}
