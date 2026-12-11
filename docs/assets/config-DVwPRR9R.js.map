@@ -1,0 +1,1 @@
+{"version":3,"file":"config-DVwPRR9R.js","sources":["../../src/js/core/config.js"],"sourcesContent":["export const SITE_NAME = \"Syntax\";\n"],"names":["SITE_NAME"],"mappings":"AAAY,MAACA,EAAY"}

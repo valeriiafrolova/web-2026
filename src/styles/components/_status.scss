@@ -1,0 +1,30 @@
+@use '../abstracts' as *;
+
+.status {
+  position: fixed;
+  inset: auto space(4) space(4) auto;
+  z-index: $z-header + 10;
+  max-width: min(rem(420), calc(100vw - #{space(8)}));
+  padding: space(3) space(5);
+  border: 1px solid $color-border;
+  border-radius: radius(md);
+  background: $color-surface;
+  box-shadow: $shadow-lifted;
+  color: $color-text;
+  font-size: fs(sm);
+  font-weight: $weight-medium;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(#{space(2)});
+  @include transition(opacity, transform);
+
+  &--visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  &--error {
+    border-color: $color-danger;
+    color: $color-danger;
+  }
+}

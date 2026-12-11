@@ -41,7 +41,8 @@
   &__input {
     @extend %control;
 
-    &:user-invalid {
+    &:user-invalid,
+    &[aria-invalid='true'] {
       border-color: $color-danger;
     }
 

@@ -37,6 +37,16 @@
     color: $color-primary;
   }
 
+  &--intermediate {
+    background: $color-surface-soft;
+    color: $color-text;
+  }
+
+  &--advanced {
+    background: $color-text;
+    color: $color-on-primary;
+  }
+
   &--bestseller {
     background: $color-warning-bg;
     color: $color-warning-text;

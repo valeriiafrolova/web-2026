@@ -13,7 +13,7 @@
     },
     {
       "id": "details",
-      "href": "course-details.html?id=1"
+      "href": "course-details.html#/item/1"
     },
     {
       "id": "enrollment",
@@ -65,7 +65,7 @@
           "id": "courses"
         },
         {
-          "href": "course-details.html?id=1",
+          "href": "course-details.html#/item/1",
           "id": "details"
         },
         {

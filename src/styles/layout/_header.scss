@@ -30,6 +30,26 @@
 
   &__burger {
     display: none;
+    flex: none;
+    width: rem(40);
+    height: rem(40);
+    margin-left: auto;
+    border: 1px solid $color-border-brand;
+    border-radius: radius(pill);
+    background: $color-surface;
+    color: $color-primary;
+    cursor: pointer;
+    font-size: fs(lg);
+    line-height: 1;
+    @include transition(background-color, color);
+
+    &:hover {
+      background: $color-surface-alt;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
   }
 
   &__menu {
@@ -70,5 +90,52 @@
 
   &__social {
     display: none;
+  }
+}
+
+.js .header {
+  &__burger {
+    @include flex(row, center, center);
+
+    @include media-up(md) {
+      display: none;
+    }
+  }
+
+  &__menu {
+    @include flex(column, flex-start, stretch, space(3));
+    flex: 1 0 100%;
+    order: 3;
+    padding: space(2) space(2) space(3);
+
+    &:not(.header__menu--open) {
+      display: none;
+    }
+
+    @include media-up(md) {
+      flex: 0 1 auto;
+      flex-direction: row;
+      align-items: center;
+      order: 0;
+      padding: 0;
+
+      &:not(.header__menu--open) {
+        display: flex;
+      }
+    }
+  }
+
+  &__nav {
+    order: 0;
+    flex: none;
+  }
+
+  &__sign-in {
+    order: 0;
+    margin-left: 0;
+
+    @include media-up(md) {
+      margin-left: space(2);
+    }
   }
 }

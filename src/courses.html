@@ -10,7 +10,7 @@
   <script type="module" src="js/main.js"></script>
 </head>
 
-<body class="page page--courses">
+<body class="page page--courses" data-page="courses">
 <a class="skip-link" href="#main" data-i18n="header.skipToContent">Skip to content</a>
 <header class="header">
   <div class="header__inner">
@@ -34,7 +34,7 @@
             <a class="nav__link nav__link--active" href="courses.html" data-i18n="nav.courses" aria-current="page">Courses</a>
           </li>
           <li class="nav__item">
-            <a class="nav__link" href="course-details.html?id=1" data-i18n="nav.details">Course details</a>
+            <a class="nav__link" href="course-details.html#/item/1" data-i18n="nav.details">Course details</a>
           </li>
           <li class="nav__item">
             <a class="nav__link" href="enrollment.html?course=1" data-i18n="nav.enrollment">Enrollment</a>
@@ -101,8 +101,8 @@
   <section class="catalog" aria-labelledby="results-title">
     <header class="catalog__toolbar">
       <div class="catalog__summary">
-        <h2 class="catalog__title" id="results-title" aria-live="polite" data-i18n="courses.showingRange" data-i18n-vars='{"from":1,"to":9,"total":48}'>Showing 1–9 of 48 courses</h2>
-        <p class="catalog__subtitle" data-i18n="courses.filteredByYourSelection">Filtered by your selection</p>
+        <h2 class="catalog__title" id="results-title" aria-live="polite" data-i18n="states.loading">Loading…</h2>
+        <p class="catalog__subtitle" id="results-subtitle" hidden data-i18n="courses.filteredByYourSelection">Filtered by your selection</p>
       </div>
       <div class="catalog__controls" role="search">
         <label class="u-visually-hidden" for="course-search" data-i18n="courses.searchCourses">Search courses</label>
@@ -116,22 +116,15 @@
           <option value="price-desc" data-i18n="courses.sortPriceHighToLow">Sort: Price, high to low</option>
         </select>
         <button class="button button--outline catalog__filters-toggle" type="button" aria-controls="filters" aria-expanded="false">
-          <span data-i18n="courses.filters">Filters</span> <span class="catalog__filters-count">1<span class="u-visually-hidden" data-i18n="courses.activeHidden"> active</span></span>
+          <span data-i18n="courses.filters">Filters</span> <span class="catalog__filters-count"><span class="catalog__filters-count-value">0</span><span class="u-visually-hidden" data-i18n="courses.activeHidden"> active</span></span>
         </button>
       </div>
     </header>
 
-    <div class="active-filters catalog__active-filters">
+    <div class="active-filters catalog__active-filters" id="active-filters" hidden>
       <h3 class="u-visually-hidden" data-i18n="courses.activeFilters">Active filters</h3>
-      <ul class="active-filters__list">
-        <li class="active-filters__item">
-          <button class="chip" type="button" aria-label="Remove filter: Data Science &amp; AI" data-i18n-aria-label="courses.removeFilter" data-i18n-vars='{"name":"Data Science & AI"}'>Data Science &amp; AI</button>
-        </li>
-        <li class="active-filters__item">
-          <button class="chip" type="button" aria-label="Remove filter: Beginner" data-i18n-aria-label="courses.removeFilter" data-i18n-vars='{"name":"Beginner"}'>Beginner</button>
-        </li>
-      </ul>
-      <button class="active-filters__clear" type="button" data-i18n="courses.clearAll">Clear all</button>
+      <ul class="active-filters__list"></ul>
+      <button class="active-filters__clear" type="button" data-clear-all data-i18n="courses.clearAll">Clear all</button>
     </div>
 
     <div class="catalog__body">
@@ -145,45 +138,14 @@
         <form class="filters__form" id="filters-form" action="courses.html" method="get">
           <fieldset class="filters__group">
             <legend class="filters__legend" data-i18n="courses.category">Category</legend>
-            <ul class="filters__options">
-              <li class="filters__option">
-                <input class="checkbox" id="category-programming" name="category" type="checkbox" value="programming">
-                <label class="filters__label" for="category-programming">Programming</label>
-                <span class="filters__count"><span class="u-visually-hidden" data-i18n="courses.countLabel">courses:</span> 48</span>
-              </li>
-              <li class="filters__option">
-                <input class="checkbox" id="category-design" name="category" type="checkbox" value="design">
-                <label class="filters__label" for="category-design">UI/UX Design</label>
-                <span class="filters__count"><span class="u-visually-hidden" data-i18n="courses.countLabel">courses:</span> 24</span>
-              </li>
-              <li class="filters__option">
-                <input class="checkbox" id="category-data-science" name="category" type="checkbox" value="data-science" checked>
-                <label class="filters__label" for="category-data-science">Data Science &amp; AI</label>
-                <span class="filters__count"><span class="u-visually-hidden" data-i18n="courses.countLabel">courses:</span> 36</span>
-              </li>
-              <li class="filters__option">
-                <input class="checkbox" id="category-web" name="category" type="checkbox" value="web">
-                <label class="filters__label" for="category-web">Web Development</label>
-                <span class="filters__count"><span class="u-visually-hidden" data-i18n="courses.countLabel">courses:</span> 42</span>
-              </li>
-              <li class="filters__option">
-                <input class="checkbox" id="category-game-dev" name="category" type="checkbox" value="game-dev">
-                <label class="filters__label" for="category-game-dev">Game Development</label>
-                <span class="filters__count"><span class="u-visually-hidden" data-i18n="courses.countLabel">courses:</span> 18</span>
-              </li>
-              <li class="filters__option">
-                <input class="checkbox" id="category-security" name="category" type="checkbox" value="security">
-                <label class="filters__label" for="category-security">Cybersecurity</label>
-                <span class="filters__count"><span class="u-visually-hidden" data-i18n="courses.countLabel">courses:</span> 22</span>
-              </li>
-            </ul>
+            <ul class="filters__options" id="filter-categories"></ul>
           </fieldset>
 
           <fieldset class="filters__group">
             <legend class="filters__legend" data-i18n="courses.level">Level</legend>
             <ul class="filters__options">
               <li class="filters__option">
-                <input class="radio" id="level-all" name="level" type="radio" value="all">
+                <input class="radio" id="level-all" name="level" type="radio" value="all" checked>
                 <label class="filters__label" for="level-all">All levels</label>
               </li>
               <li class="filters__option">
@@ -205,13 +167,13 @@
             <legend class="filters__legend" data-i18n="courses.price">Price</legend>
             <div class="range">
               <label class="u-visually-hidden" for="price-min" data-i18n="courses.minimumPriceUsd">Minimum price, USD</label>
-              <input class="range__input range__input--min" id="price-min" name="priceMin" type="range" min="0" max="200" step="5" value="20">
+              <input class="range__input range__input--min" id="price-min" name="priceMin" type="range" min="0" max="200" step="5" value="0">
               <label class="u-visually-hidden" for="price-max" data-i18n="courses.maximumPriceUsd">Maximum price, USD</label>
-              <input class="range__input range__input--max" id="price-max" name="priceMax" type="range" min="0" max="200" step="5" value="140">
+              <input class="range__input range__input--max" id="price-max" name="priceMax" type="range" min="0" max="200" step="5" value="200">
             </div>
             <p class="range__values">
-              <output class="range__value" for="price-min">$20</output>
-              <output class="range__value" for="price-max">$140</output>
+              <output class="range__value" for="price-min">$0</output>
+              <output class="range__value" for="price-max">$200</output>
             </p>
           </fieldset>
 
@@ -223,7 +185,7 @@
                 <label class="filters__label" for="rating-45"><span data-i18n="courses.ratingUp" data-i18n-vars='{"rating":"4.5"}'>4.5 &amp; up</span> <span class="filters__stars" aria-hidden="true">★★★★★</span></label>
               </li>
               <li class="filters__option">
-                <input class="radio" id="rating-40" name="rating" type="radio" value="4.0">
+                <input class="radio" id="rating-40" name="rating" type="radio" value="4">
                 <label class="filters__label" for="rating-40"><span data-i18n="courses.ratingUp" data-i18n-vars='{"rating":"4.0"}'>4.0 &amp; up</span> <span class="filters__stars" aria-hidden="true">★★★★☆</span></label>
               </li>
             </ul>
@@ -231,127 +193,14 @@
 
           <div class="filters__actions">
             <button class="button button--outline filters__reset" type="reset" data-i18n="courses.resetAll">Reset all</button>
-            <button class="button button--primary filters__submit" type="submit" data-i18n="courses.showResults" data-i18n-vars='{"count":12}'>Show 12 results</button>
+            <button class="button button--primary filters__submit" type="submit" data-i18n="courses.showResults" data-i18n-vars='{"count":0}'>Show 0 results</button>
           </div>
         </form>
       </aside>
 
       <div class="catalog__results">
-        <ul class="card-list catalog__list">
-          <li class="card-list__item">
-            <article class="course-card course-card--programming">
-  <picture class="course-card__media">
-  <source type="image/webp" srcset="assets/img/topics/programming-172.webp 172w, assets/img/topics/programming-344.webp 344w, assets/img/topics/programming-688.webp 688w" sizes="(min-width: 1280px) 310px, (min-width: 768px) 45vw, calc(100vw - 32px)">
-  <img class="course-card__media-img" src="assets/img/topics/programming-344.png" srcset="assets/img/topics/programming-172.png 172w, assets/img/topics/programming-344.png 344w, assets/img/topics/programming-688.png 688w" sizes="(min-width: 1280px) 310px, (min-width: 768px) 45vw, calc(100vw - 32px)" width="344" height="184" alt="" loading="lazy" decoding="async">
-</picture>
-
-  <div class="course-card__body">
-    <p class="badge badge--outline course-card__category">Programming</p>
-    <h3 class="course-card__title">JavaScript Essentials</h3>
-    <p class="course-card__description">Master modern JavaScript: ES modules, classes, async/await and the DOM.</p>
-    <p class="course-card__author">
-      <span class="avatar avatar--sm" aria-hidden="true">MD</span>
-      <span class="u-visually-hidden" data-i18n="courseCard.instructor">Instructor:</span> Mark Davis
-    </p>
-    <ul class="course-card__meta">
-      <li class="course-card__meta-item course-card__meta-item--rating"><span class="u-visually-hidden" data-i18n="courseCard.rating">Rating:</span> 4.8</li>
-      <li class="course-card__meta-item course-card__meta-item--lessons" data-i18n="courseCard.lessons" data-i18n-vars='{"count":32}'>32 lessons</li>
-      <li class="course-card__meta-item course-card__meta-item--duration" data-i18n="courseCard.hours" data-i18n-vars='{"count":9}'>9 hours</li>
-    </ul>
-  </div>
-  <footer class="course-card__footer">
-    <a class="course-card__link" href="course-details.html?id=2"><span data-i18n="courseCard.viewDetails">View course details</span><span class="u-visually-hidden">: JavaScript Essentials</span></a>
-    <p class="course-card__price"><span class="u-visually-hidden" data-i18n="courseCard.price">Price:</span> <data value="80">$80</data></p>
-  </footer>
-</article>
-
-          </li>
-          <li class="card-list__item">
-            <article class="course-card course-card--data-science">
-  <picture class="course-card__media">
-  <source type="image/webp" srcset="assets/img/topics/data-science-172.webp 172w, assets/img/topics/data-science-344.webp 344w, assets/img/topics/data-science-688.webp 688w" sizes="(min-width: 1280px) 310px, (min-width: 768px) 45vw, calc(100vw - 32px)">
-  <img class="course-card__media-img" src="assets/img/topics/data-science-344.png" srcset="assets/img/topics/data-science-172.png 172w, assets/img/topics/data-science-344.png 344w, assets/img/topics/data-science-688.png 688w" sizes="(min-width: 1280px) 310px, (min-width: 768px) 45vw, calc(100vw - 32px)" width="344" height="184" alt="" loading="lazy" decoding="async">
-</picture>
-
-  <div class="course-card__body">
-    <p class="badge badge--outline course-card__category">Data Science &amp; AI</p>
-    <h3 class="course-card__title">Python for Beginners</h3>
-    <p class="course-card__description">Learn Python fundamentals, variables, functions and object-oriented programming.</p>
-    <p class="course-card__author">
-      <span class="avatar avatar--sm" aria-hidden="true">JW</span>
-      <span class="u-visually-hidden" data-i18n="courseCard.instructor">Instructor:</span> Jane Will
-    </p>
-    <ul class="course-card__meta">
-      <li class="course-card__meta-item course-card__meta-item--rating"><span class="u-visually-hidden" data-i18n="courseCard.rating">Rating:</span> 4.9</li>
-      <li class="course-card__meta-item course-card__meta-item--lessons" data-i18n="courseCard.lessons" data-i18n-vars='{"count":24}'>24 lessons</li>
-      <li class="course-card__meta-item course-card__meta-item--duration" data-i18n="courseCard.hours" data-i18n-vars='{"count":6}'>6 hours</li>
-    </ul>
-  </div>
-  <footer class="course-card__footer">
-    <a class="course-card__link" href="course-details.html?id=1"><span data-i18n="courseCard.viewDetails">View course details</span><span class="u-visually-hidden">: Python for Beginners</span></a>
-    <p class="course-card__price"><span class="u-visually-hidden" data-i18n="courseCard.price">Price:</span> <data value="67">$67</data></p>
-  </footer>
-</article>
-
-          </li>
-          <li class="card-list__item">
-            <article class="course-card course-card--design">
-  <picture class="course-card__media">
-  <source type="image/webp" srcset="assets/img/topics/design-172.webp 172w, assets/img/topics/design-344.webp 344w, assets/img/topics/design-688.webp 688w" sizes="(min-width: 1280px) 310px, (min-width: 768px) 45vw, calc(100vw - 32px)">
-  <img class="course-card__media-img" src="assets/img/topics/design-344.png" srcset="assets/img/topics/design-172.png 172w, assets/img/topics/design-344.png 344w, assets/img/topics/design-688.png 688w" sizes="(min-width: 1280px) 310px, (min-width: 768px) 45vw, calc(100vw - 32px)" width="344" height="184" alt="" loading="lazy" decoding="async">
-</picture>
-
-  <div class="course-card__body">
-    <p class="badge badge--outline course-card__category">UI/UX Design</p>
-    <h3 class="course-card__title">UI/UX Design Fundamentals</h3>
-    <p class="course-card__description">Design clean interfaces in Figma: wireframes, prototypes and design systems.</p>
-    <p class="course-card__author">
-      <span class="avatar avatar--sm" aria-hidden="true">OC</span>
-      <span class="u-visually-hidden" data-i18n="courseCard.instructor">Instructor:</span> Olivia Chen
-    </p>
-    <ul class="course-card__meta">
-      <li class="course-card__meta-item course-card__meta-item--rating"><span class="u-visually-hidden" data-i18n="courseCard.rating">Rating:</span> 4.8</li>
-      <li class="course-card__meta-item course-card__meta-item--lessons" data-i18n="courseCard.lessons" data-i18n-vars='{"count":28}'>28 lessons</li>
-      <li class="course-card__meta-item course-card__meta-item--duration" data-i18n="courseCard.hours" data-i18n-vars='{"count":8}'>8 hours</li>
-    </ul>
-  </div>
-  <footer class="course-card__footer">
-    <a class="course-card__link" href="course-details.html?id=3"><span data-i18n="courseCard.viewDetails">View course details</span><span class="u-visually-hidden">: UI/UX Design Fundamentals</span></a>
-    <p class="course-card__price"><span class="u-visually-hidden" data-i18n="courseCard.price">Price:</span> <data value="76">$76</data></p>
-  </footer>
-</article>
-
-          </li>
-        </ul>
-
-        <nav class="pagination catalog__pagination" aria-label="Pagination" data-i18n-aria-label="courses.pagination">
-          <ul class="pagination__list">
-            <li class="pagination__item">
-              <span class="pagination__link pagination__link--prev pagination__link--disabled" aria-hidden="true">&lsaquo;</span>
-            </li>
-            <li class="pagination__item">
-              <a class="pagination__link pagination__link--active" href="courses.html?page=1" aria-current="page"><span class="u-visually-hidden" data-i18n="courses.pageHidden">Page</span> 1</a>
-            </li>
-            <li class="pagination__item">
-              <a class="pagination__link" href="courses.html?page=2"><span class="u-visually-hidden" data-i18n="courses.pageHidden">Page</span> 2</a>
-            </li>
-            <li class="pagination__item">
-              <a class="pagination__link" href="courses.html?page=3"><span class="u-visually-hidden" data-i18n="courses.pageHidden">Page</span> 3</a>
-            </li>
-            <li class="pagination__item">
-              <a class="pagination__link" href="courses.html?page=4"><span class="u-visually-hidden" data-i18n="courses.pageHidden">Page</span> 4</a>
-            </li>
-            <li class="pagination__item">
-              <span class="pagination__ellipsis" aria-hidden="true">…</span>
-            </li>
-            <li class="pagination__item">
-              <a class="pagination__link" href="courses.html?page=6"><span class="u-visually-hidden" data-i18n="courses.pageHidden">Page</span> 6</a>
-            </li>
-            <li class="pagination__item">
-              <a class="pagination__link pagination__link--next" href="courses.html?page=2" aria-label="Next page" data-i18n-aria-label="courses.nextPage">&rsaquo;</a>
-            </li>
-          </ul>
-        </nav>
+        <ul class="card-list catalog__list" id="course-list" aria-labelledby="results-title" aria-busy="true"></ul>
+        <nav class="pagination catalog__pagination" id="course-pagination" aria-label="Pagination" data-i18n-aria-label="courses.pagination" hidden></nav>
       </div>
     </div>
   </section>
@@ -416,7 +265,7 @@
             <a class="footer__link" href="courses.html" data-i18n="footer.columns.pages.courses">Courses</a>
           </li>
           <li class="footer__item">
-            <a class="footer__link" href="course-details.html?id=1" data-i18n="footer.columns.pages.details">Course details</a>
+            <a class="footer__link" href="course-details.html#/item/1" data-i18n="footer.columns.pages.details">Course details</a>
           </li>
           <li class="footer__item">
             <a class="footer__link" href="enrollment.html?course=1" data-i18n="footer.columns.pages.enrollment">Enrollment</a>
@@ -467,6 +316,8 @@
     </div>
   </div>
 </footer>
+
+<p class="status" id="status" role="status"></p>
 
 </body>
 </html>

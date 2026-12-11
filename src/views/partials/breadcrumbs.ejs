@@ -5,7 +5,7 @@
 <% if (last) { -%>
       <span class="breadcrumbs__current" aria-current="page"<%- c.key ? i18n(c.key) : '' %>><%= c.label %></span>
 <% } else { -%>
-      <a class="breadcrumbs__link" href="<%= c.href %>"<%- c.key ? i18n(c.key) : '' %>><%= c.label %></a>
+      <a class="breadcrumbs__link" href="<%= c.href %>"<%- c.key ? i18n(c.key) : '' %><%- c.bind ? ' data-bind="' + c.bind + '"' : '' %>><%= c.label %></a>
 <% } -%>
     </li>
 <% }); -%>

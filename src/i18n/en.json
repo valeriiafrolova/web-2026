@@ -36,7 +36,7 @@
     "earlyBird": "Early-bird price ends in {days} days",
     "enrollNow": "Enroll now",
     "enrolledStudentsOnly": "Enrolled students only",
-    "heroImageAlt": "Illustration: laptop with Python code and a chart",
+    "heroImageAlt": "Illustration for the course {title}",
     "instructorRating": "Instructor rating",
     "keepLearning": "Keep learning",
     "lastUpdated": "Last updated",
@@ -64,7 +64,19 @@
     "totals": "{modules} modules · {lessons} lessons · {duration}",
     "updated": "Updated",
     "whatYoullLearn": "What you’ll learn",
-    "yourInstructor": "Your instructor"
+    "yourInstructor": "Your instructor",
+    "bestseller": "Bestseller",
+    "inWishlist": "In your wishlist",
+    "moduleMeta": "{count} lessons · {duration}",
+    "projectMeta": "Project · reviewed by a mentor",
+    "totalSuffix": "total",
+    "includes": {
+      "video": "{count} hours of on-demand video",
+      "lessons": "{lessons} lessons + {projects} practice projects",
+      "certificate": "Certificate of completion",
+      "lifetime": "Lifetime access",
+      "mentor": "Mentor Q&A support"
+    }
   },
   "courses": {
     "activeFilters": "Active filters",
@@ -96,7 +108,8 @@
     "sortNewest": "Sort: Newest",
     "sortPriceHighToLow": "Sort: Price, high to low",
     "sortPriceLowToHigh": "Sort: Price, low to high",
-    "title": "Explore All Courses"
+    "title": "Explore All Courses",
+    "previousPage": "Previous page"
   },
   "enrollment": {
     "agreeTerms": "I agree to the Terms of Service and Privacy Policy",
@@ -114,7 +127,8 @@
     "lines": {
       "addon": "Mentor support plan",
       "base": "Course price",
-      "discount": "Early-bird discount"
+      "discount": "Early-bird discount",
+      "promo": "Promo code {code}"
     },
     "newsletter": "Send me course updates and study tips",
     "orderSummary": "Order summary",
@@ -136,7 +150,11 @@
       "detailsHint": "Contact & plan"
     },
     "title": "Enroll in {course}",
-    "total": "Total"
+    "total": "Total",
+    "defaultCourse": "your course",
+    "success": "Enrollment sent. Check your inbox for the confirmation.",
+    "promoApplied": "Promo code applied: {percent}% off.",
+    "promoInvalid": "This promo code is not valid."
   },
   "footer": {
     "columns": {
@@ -173,6 +191,7 @@
   },
   "header": {
     "navLabel": "Main",
+    "closeMenu": "Close menu",
     "openMenu": "Open menu",
     "signIn": "Sign in",
     "skipToContent": "Skip to content"
@@ -237,7 +256,7 @@
   },
   "meta": {
     "courseDetails": {
-      "description": "Learn Python from scratch: 24 lessons, 5 practice projects and a mentor-reviewed final project. Rated 4.9 by 1,240 students.",
+      "description": "Course details, curriculum, instructor and student reviews on Syntax.",
       "title": "{course} | {site}"
     },
     "courses": {
@@ -264,5 +283,40 @@
   },
   "testimonial": {
     "rated": "Rated {rating} out of 5"
+  },
+  "states": {
+    "loading": "Loading…",
+    "loadingCourses": "Loading courses…",
+    "loadingCourse": "Loading course…",
+    "errorTitle": "Something went wrong",
+    "retry": "Retry",
+    "emptyTitle": "No courses found",
+    "emptyText": "No results. Try a different filter.",
+    "clearFilters": "Clear filters",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "We could not find what you were looking for.",
+    "courseNotFoundTitle": "Course not found",
+    "courseNotFoundText": "This course does not exist or was removed.",
+    "backToCourses": "Back to all courses"
+  },
+  "likes": {
+    "like": "Like {title}",
+    "count": "likes",
+    "error": "Could not save your like. Please try again."
+  },
+  "levels": {
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced"
+  },
+  "form": {
+    "required": "This field is required.",
+    "mustAgree": "Please accept the terms to continue.",
+    "invalidEmail": "Enter a valid email address.",
+    "invalid": "Invalid value.",
+    "pattern": "Please match the requested format.",
+    "tooShort": "Minimum {count} characters.",
+    "tooLong": "Maximum {count} characters.",
+    "fixErrors": "Please fix the highlighted fields."
   }
 }

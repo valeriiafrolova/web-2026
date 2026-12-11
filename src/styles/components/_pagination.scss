@@ -14,7 +14,10 @@
     border: 1px solid $color-border;
     border-radius: radius(sm);
     background: $color-surface;
+    color: $color-text;
+    font: inherit;
     font-weight: $weight-medium;
+    cursor: pointer;
     @include transition(background-color, color);
 
     &:hover {
@@ -45,6 +48,7 @@
 
     &--disabled {
       opacity: 0.5;
+      cursor: not-allowed;
     }
   }
 

@@ -46,3 +46,24 @@
     }
   }
 }
+
+.js .header__menu .nav {
+  &__list {
+    flex-direction: column;
+    align-items: stretch;
+    overflow: visible;
+
+    @include media-up(md) {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  &__link {
+    justify-content: flex-start;
+
+    @include media-up(md) {
+      justify-content: center;
+    }
+  }
+}

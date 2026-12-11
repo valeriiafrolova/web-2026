@@ -79,6 +79,25 @@
     }
   }
 
+  &__status {
+    font-weight: $weight-medium;
+
+    &:empty {
+      @include visually-hidden;
+    }
+
+    &[data-state='success'] {
+      padding: space(3) space(4);
+      border-radius: radius(md);
+      background: $color-success-bg;
+      color: $color-success;
+    }
+
+    &[data-state='error'] {
+      color: $color-danger;
+    }
+  }
+
   &__actions {
     @include flex(column-reverse, flex-start, stretch, space(4));
 

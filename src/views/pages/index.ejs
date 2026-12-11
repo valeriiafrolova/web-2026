@@ -5,7 +5,7 @@
   titleVars: { site: site.name },
   descriptionKey: 'meta.home.description'
 }) %>
-<body class="page page--home">
+<body class="page page--home" data-page="home">
 <%- include('../partials/header', { active: 'home' }) %>
 <main class="main" id="main">
   <section class="hero" aria-labelledby="hero-title">
@@ -69,13 +69,7 @@
       <h2 class="section-header__title" id="popular-title"<%- i18n('home.popularCourses') %>><%= t('home.popularCourses') %></h2>
       <a class="section-header__link" href="courses.html"<%- i18n('common.viewAllCourses') %>><%= t('common.viewAllCourses') %></a>
     </header>
-    <ul class="card-list popular__list">
-<% courses.filter(function (c) { return [1, 2, 3].indexOf(c.id) !== -1; }).forEach(function (course) { -%>
-      <li class="card-list__item">
-        <%- include('../partials/course-card', { course: course, headingLevel: 3 }) %>
-      </li>
-<% }); -%>
-    </ul>
+    <ul class="card-list popular__list" id="popular-list" aria-busy="true"></ul>
     <a class="button button--outline popular__more" href="courses.html"<%- i18n('common.viewAllCourses') %>><%= t('common.viewAllCourses') %></a>
   </section>
 
@@ -123,5 +117,6 @@
   </section>
 </main>
 <%- include('../partials/footer') %>
+<%- include('../partials/status') %>
 </body>
 </html>

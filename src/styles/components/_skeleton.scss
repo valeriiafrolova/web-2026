@@ -1,0 +1,50 @@
+@use '../abstracts' as *;
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+.skeleton {
+  min-height: rem(16);
+  border-radius: radius(sm);
+  background: linear-gradient(90deg, $color-surface-soft 25%, $color-border 50%, $color-surface-soft 75%) 0 0 / 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+
+  &--media {
+    aspect-ratio: 344 / 184;
+    border-radius: radius(md);
+  }
+
+  &--title {
+    width: 70%;
+    min-height: rem(24);
+  }
+
+  &--line {
+    width: 100%;
+  }
+
+  &--short {
+    width: 55%;
+  }
+
+  &--hero {
+    min-height: rem(360);
+    border-radius: radius(xxl);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+.course-skeleton {
+  @include container($container-narrow);
+  @include flex(column, flex-start, stretch, space(6));
+  padding-top: space(30);
+
+  &__body {
+    @include flex(column, flex-start, stretch, space(3));
+  }
+}

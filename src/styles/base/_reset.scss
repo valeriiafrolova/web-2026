@@ -77,3 +77,7 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+[tabindex='-1']:focus {
+  outline: 0;
+}

@@ -10,7 +10,7 @@
   <script type="module" src="js/main.js"></script>
 </head>
 
-<body class="page page--home">
+<body class="page page--home" data-page="home">
 <a class="skip-link" href="#main" data-i18n="header.skipToContent">Skip to content</a>
 <header class="header">
   <div class="header__inner">
@@ -34,7 +34,7 @@
             <a class="nav__link" href="courses.html" data-i18n="nav.courses">Courses</a>
           </li>
           <li class="nav__item">
-            <a class="nav__link" href="course-details.html?id=1" data-i18n="nav.details">Course details</a>
+            <a class="nav__link" href="course-details.html#/item/1" data-i18n="nav.details">Course details</a>
           </li>
           <li class="nav__item">
             <a class="nav__link" href="enrollment.html?course=1" data-i18n="nav.enrollment">Enrollment</a>
@@ -185,92 +185,7 @@
       <h2 class="section-header__title" id="popular-title" data-i18n="home.popularCourses">Popular Courses</h2>
       <a class="section-header__link" href="courses.html" data-i18n="common.viewAllCourses">View all courses</a>
     </header>
-    <ul class="card-list popular__list">
-      <li class="card-list__item">
-        <article class="course-card course-card--data-science">
-  <picture class="course-card__media">
-  <source type="image/webp" srcset="assets/img/topics/data-science-172.webp 172w, assets/img/topics/data-science-344.webp 344w, assets/img/topics/data-science-688.webp 688w" sizes="(min-width: 1280px) 310px, (min-width: 768px) 45vw, calc(100vw - 32px)">
-  <img class="course-card__media-img" src="assets/img/topics/data-science-344.png" srcset="assets/img/topics/data-science-172.png 172w, assets/img/topics/data-science-344.png 344w, assets/img/topics/data-science-688.png 688w" sizes="(min-width: 1280px) 310px, (min-width: 768px) 45vw, calc(100vw - 32px)" width="344" height="184" alt="" loading="lazy" decoding="async">
-</picture>
-
-  <div class="course-card__body">
-    <p class="badge badge--outline course-card__category">Data Science &amp; AI</p>
-    <h3 class="course-card__title">Python for Beginners</h3>
-    <p class="course-card__description">Learn Python fundamentals, variables, functions and object-oriented programming.</p>
-    <p class="course-card__author">
-      <span class="avatar avatar--sm" aria-hidden="true">JW</span>
-      <span class="u-visually-hidden" data-i18n="courseCard.instructor">Instructor:</span> Jane Will
-    </p>
-    <ul class="course-card__meta">
-      <li class="course-card__meta-item course-card__meta-item--rating"><span class="u-visually-hidden" data-i18n="courseCard.rating">Rating:</span> 4.9</li>
-      <li class="course-card__meta-item course-card__meta-item--lessons" data-i18n="courseCard.lessons" data-i18n-vars='{"count":24}'>24 lessons</li>
-      <li class="course-card__meta-item course-card__meta-item--duration" data-i18n="courseCard.hours" data-i18n-vars='{"count":6}'>6 hours</li>
-    </ul>
-  </div>
-  <footer class="course-card__footer">
-    <a class="course-card__link" href="course-details.html?id=1"><span data-i18n="courseCard.viewDetails">View course details</span><span class="u-visually-hidden">: Python for Beginners</span></a>
-    <p class="course-card__price"><span class="u-visually-hidden" data-i18n="courseCard.price">Price:</span> <data value="67">$67</data></p>
-  </footer>
-</article>
-
-      </li>
-      <li class="card-list__item">
-        <article class="course-card course-card--programming">
-  <picture class="course-card__media">
-  <source type="image/webp" srcset="assets/img/topics/programming-172.webp 172w, assets/img/topics/programming-344.webp 344w, assets/img/topics/programming-688.webp 688w" sizes="(min-width: 1280px) 310px, (min-width: 768px) 45vw, calc(100vw - 32px)">
-  <img class="course-card__media-img" src="assets/img/topics/programming-344.png" srcset="assets/img/topics/programming-172.png 172w, assets/img/topics/programming-344.png 344w, assets/img/topics/programming-688.png 688w" sizes="(min-width: 1280px) 310px, (min-width: 768px) 45vw, calc(100vw - 32px)" width="344" height="184" alt="" loading="lazy" decoding="async">
-</picture>
-
-  <div class="course-card__body">
-    <p class="badge badge--outline course-card__category">Programming</p>
-    <h3 class="course-card__title">JavaScript Essentials</h3>
-    <p class="course-card__description">Master modern JavaScript: ES modules, classes, async/await and the DOM.</p>
-    <p class="course-card__author">
-      <span class="avatar avatar--sm" aria-hidden="true">MD</span>
-      <span class="u-visually-hidden" data-i18n="courseCard.instructor">Instructor:</span> Mark Davis
-    </p>
-    <ul class="course-card__meta">
-      <li class="course-card__meta-item course-card__meta-item--rating"><span class="u-visually-hidden" data-i18n="courseCard.rating">Rating:</span> 4.8</li>
-      <li class="course-card__meta-item course-card__meta-item--lessons" data-i18n="courseCard.lessons" data-i18n-vars='{"count":32}'>32 lessons</li>
-      <li class="course-card__meta-item course-card__meta-item--duration" data-i18n="courseCard.hours" data-i18n-vars='{"count":9}'>9 hours</li>
-    </ul>
-  </div>
-  <footer class="course-card__footer">
-    <a class="course-card__link" href="course-details.html?id=2"><span data-i18n="courseCard.viewDetails">View course details</span><span class="u-visually-hidden">: JavaScript Essentials</span></a>
-    <p class="course-card__price"><span class="u-visually-hidden" data-i18n="courseCard.price">Price:</span> <data value="80">$80</data></p>
-  </footer>
-</article>
-
-      </li>
-      <li class="card-list__item">
-        <article class="course-card course-card--design">
-  <picture class="course-card__media">
-  <source type="image/webp" srcset="assets/img/topics/design-172.webp 172w, assets/img/topics/design-344.webp 344w, assets/img/topics/design-688.webp 688w" sizes="(min-width: 1280px) 310px, (min-width: 768px) 45vw, calc(100vw - 32px)">
-  <img class="course-card__media-img" src="assets/img/topics/design-344.png" srcset="assets/img/topics/design-172.png 172w, assets/img/topics/design-344.png 344w, assets/img/topics/design-688.png 688w" sizes="(min-width: 1280px) 310px, (min-width: 768px) 45vw, calc(100vw - 32px)" width="344" height="184" alt="" loading="lazy" decoding="async">
-</picture>
-
-  <div class="course-card__body">
-    <p class="badge badge--outline course-card__category">UI/UX Design</p>
-    <h3 class="course-card__title">UI/UX Design Fundamentals</h3>
-    <p class="course-card__description">Design clean interfaces in Figma: wireframes, prototypes and design systems.</p>
-    <p class="course-card__author">
-      <span class="avatar avatar--sm" aria-hidden="true">OC</span>
-      <span class="u-visually-hidden" data-i18n="courseCard.instructor">Instructor:</span> Olivia Chen
-    </p>
-    <ul class="course-card__meta">
-      <li class="course-card__meta-item course-card__meta-item--rating"><span class="u-visually-hidden" data-i18n="courseCard.rating">Rating:</span> 4.8</li>
-      <li class="course-card__meta-item course-card__meta-item--lessons" data-i18n="courseCard.lessons" data-i18n-vars='{"count":28}'>28 lessons</li>
-      <li class="course-card__meta-item course-card__meta-item--duration" data-i18n="courseCard.hours" data-i18n-vars='{"count":8}'>8 hours</li>
-    </ul>
-  </div>
-  <footer class="course-card__footer">
-    <a class="course-card__link" href="course-details.html?id=3"><span data-i18n="courseCard.viewDetails">View course details</span><span class="u-visually-hidden">: UI/UX Design Fundamentals</span></a>
-    <p class="course-card__price"><span class="u-visually-hidden" data-i18n="courseCard.price">Price:</span> <data value="76">$76</data></p>
-  </footer>
-</article>
-
-      </li>
-    </ul>
+    <ul class="card-list popular__list" id="popular-list" aria-busy="true"></ul>
     <a class="button button--outline popular__more" href="courses.html" data-i18n="common.viewAllCourses">View all courses</a>
   </section>
 
@@ -427,7 +342,7 @@
             <a class="footer__link" href="courses.html" data-i18n="footer.columns.pages.courses">Courses</a>
           </li>
           <li class="footer__item">
-            <a class="footer__link" href="course-details.html?id=1" data-i18n="footer.columns.pages.details">Course details</a>
+            <a class="footer__link" href="course-details.html#/item/1" data-i18n="footer.columns.pages.details">Course details</a>
           </li>
           <li class="footer__item">
             <a class="footer__link" href="enrollment.html?course=1" data-i18n="footer.columns.pages.enrollment">Enrollment</a>
@@ -478,6 +393,8 @@
     </div>
   </div>
 </footer>
+
+<p class="status" id="status" role="status"></p>
 
 </body>
 </html>

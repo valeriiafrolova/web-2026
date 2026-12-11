@@ -19,4 +19,20 @@
   &__button {
     flex: none;
   }
+
+  &__message {
+    font-size: fs(xs);
+
+    &:empty {
+      @include visually-hidden;
+    }
+
+    &[data-state='success'] {
+      color: $color-success;
+    }
+
+    &[data-state='error'] {
+      color: $color-danger;
+    }
+  }
 }

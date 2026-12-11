@@ -7,7 +7,6 @@ const ATTRS = ["placeholder", "aria-label", "alt", "title"];
 const VOID = new Set(["meta", "link", "img", "input", "br", "hr", "source"]);
 const SKIP = new Set(["script", "style"]);
 
-const courses = JSON.parse(await readFile(path.join(srcDir, "data", "courses.json"), "utf8"));
 const content = JSON.parse(await readFile(path.join(srcDir, "data", "content.json"), "utf8"));
 const dataset = new Set();
 const collect = (value) => {
@@ -15,11 +14,9 @@ const collect = (value) => {
   else if (Array.isArray(value)) {value.forEach(collect);}
   else if (value && typeof value === "object") {Object.values(value).forEach(collect);}
 };
-collect(courses);
 collect(content.categories);
 collect(content.levels);
 collect(content.homeTestimonials);
-collect(content.courseDetails);
 
 const BRANDS = new Set(["Instagram", "Discord", "TikTok", "YouTube", "LinkedIn", "Telegram"]);
 collect(content.popularSearches);

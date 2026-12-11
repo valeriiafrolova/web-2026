@@ -2,6 +2,7 @@
 
 .course-card {
   @include flex(column);
+  position: relative;
   width: 100%;
   padding: space(2) space(2) 0;
   overflow: hidden;
@@ -13,6 +14,63 @@
   &:hover {
     box-shadow: $shadow-lifted;
     transform: translateY(-4px);
+  }
+
+  &--skeleton {
+    gap: space(3);
+    padding-bottom: space(6);
+    border-color: $color-border;
+    pointer-events: none;
+
+    &:hover {
+      box-shadow: none;
+      transform: none;
+    }
+  }
+
+  &__like {
+    @include flex(row, center, center, space(1));
+    position: absolute;
+    top: space(5);
+    right: space(5);
+    min-width: rem($tap-size);
+    min-height: rem(36);
+    padding: space(1) space(3);
+    border: 0;
+    border-radius: radius(pill);
+    background: $color-surface;
+    box-shadow: $shadow-pill;
+    color: $color-text;
+    @include text-style(fs(sm), 1, $weight-semibold);
+    cursor: pointer;
+    @include transition(background-color, color, transform);
+
+    &::before {
+      @include icon('heart', rem(16));
+      color: $color-text-muted;
+    }
+
+    &:hover {
+      background: $color-surface-alt;
+    }
+
+    &:active {
+      transform: scale(0.94);
+    }
+
+    &[aria-pressed='true'] {
+      background: $color-surface-alt;
+      color: $color-primary;
+
+      &::before {
+        color: $color-primary;
+      }
+    }
+
+    &[aria-busy='true'] {
+      opacity: 0.7;
+      cursor: progress;
+    }
   }
 
   &__media {

@@ -8,7 +8,10 @@ const browserGlobals = {
   fetch: "readonly",
   URL: "readonly",
   URLSearchParams: "readonly",
-  FormData: "readonly"
+  FormData: "readonly",
+  AbortController: "readonly",
+  setTimeout: "readonly",
+  clearTimeout: "readonly"
 };
 
 const nodeGlobals = {

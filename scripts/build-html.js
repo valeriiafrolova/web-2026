@@ -32,7 +32,6 @@ async function build() {
   const data = {
     ...createI18n(dict),
     site: await readJson("site"),
-    courses: await readJson("courses"),
     content: await readJson("content")
   };
 

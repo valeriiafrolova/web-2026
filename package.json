@@ -4,8 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev:webpack": "concurrently \"webpack serve --mode=development\" \"json-server --watch api/db.json --routes api/routes.json --port 5174\"",
-    "dev:vite": "npm run build:html && concurrently \"npm:watch:html\" \"vite\" \"json-server --watch api/db.json --routes api/routes.json --port 5174\"",
+    "start": "npm run dev:vite",
+    "dev": "npm run build:html && vite",
+    "api": "json-server --watch api/db.json --routes api/routes.json --port 5174 --delay 300",
+    "dev:webpack": "concurrently \"webpack serve --mode=development\" \"npm:api\"",
+    "dev:vite": "npm run build:html && concurrently \"npm:watch:html\" \"vite\" \"npm:api\"",
     "build:webpack": "npm run lint && webpack --mode=production",
     "build:vite": "npm run lint && npm run build:html && npm run check:i18n && vite build",
     "build": "npm run build:vite",

@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="meta.enrollment.title" data-i18n-vars='{"course":"Python for Beginners","site":"Syntax"}'>Enroll in Python for Beginners | Syntax</title>
-  <meta name="description" content="Enroll in Python for Beginners in three quick steps. Demo checkout — no real payment is processed." data-i18n-content="meta.enrollment.description" data-i18n-vars='{"course":"Python for Beginners"}'>
+  <title data-i18n="meta.enrollment.title" data-i18n-vars='{"course":"your course","site":"Syntax"}'>Enroll in your course | Syntax</title>
+  <meta name="description" content="Enroll in your course in three quick steps. Demo checkout — no real payment is processed." data-i18n-content="meta.enrollment.description" data-i18n-vars='{"course":"your course"}'>
   <meta name="theme-color" content="#6366f1">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <script type="module" src="js/main.js"></script>
 </head>
 
-<body class="page page--enrollment">
+<body class="page page--enrollment" data-page="enrollment">
 <a class="skip-link" href="#main" data-i18n="header.skipToContent">Skip to content</a>
 <header class="header">
   <div class="header__inner">
@@ -34,7 +34,7 @@
             <a class="nav__link" href="courses.html" data-i18n="nav.courses">Courses</a>
           </li>
           <li class="nav__item">
-            <a class="nav__link" href="course-details.html?id=1" data-i18n="nav.details">Course details</a>
+            <a class="nav__link" href="course-details.html#/item/1" data-i18n="nav.details">Course details</a>
           </li>
           <li class="nav__item">
             <a class="nav__link nav__link--active" href="enrollment.html?course=1" data-i18n="nav.enrollment" aria-current="page">Enrollment</a>
@@ -91,7 +91,7 @@
       <a class="breadcrumbs__link" href="courses.html" data-i18n="common.courses">Courses</a>
     </li>
     <li class="breadcrumbs__item">
-      <a class="breadcrumbs__link" href="course-details.html?id=1">Python for Beginners</a>
+      <a class="breadcrumbs__link" href="course-details.html#/item/1" data-bind="crumb">…</a>
     </li>
     <li class="breadcrumbs__item">
       <span class="breadcrumbs__current" aria-current="page" data-i18n="common.enrollment">Enrollment</span>
@@ -99,7 +99,7 @@
   </ol>
 </nav>
 
-      <h1 class="page-hero__title" id="page-title" data-i18n="enrollment.title" data-i18n-vars='{"course":"Python for Beginners"}'>Enroll in Python for Beginners</h1>
+      <h1 class="page-hero__title" id="page-title" data-bind="title" data-i18n="enrollment.title" data-i18n-vars='{"course":"your course"}'>Enroll in your course</h1>
       <p class="page-hero__text" data-i18n="enrollment.heroText">Three quick steps — it takes less than 2 minutes. No real payment is processed.</p>
     </div>
   </section>
@@ -107,11 +107,12 @@
   <div class="checkout">
     <section class="checkout__main" aria-labelledby="details-title">
       <h2 class="u-visually-hidden" id="details-title" data-i18n="enrollment.enrollmentForm">Enrollment form</h2>
+      <div class="state state--error checkout__error" id="course-error" role="alert" hidden></div>
       <ol class="steps checkout__steps" aria-label="Enrollment progress" data-i18n-aria-label="enrollment.enrollmentProgress">
         <li class="steps__item steps__item--done">
           <span class="steps__number" aria-hidden="true">✓</span>
           <span class="steps__title"><span data-i18n="enrollment.steps.course">Course</span><span class="u-visually-hidden" data-i18n="enrollment.completedHidden"> (completed)</span></span>
-          <span class="steps__hint">Python for Beginners</span>
+          <span class="steps__hint" data-bind="step-course">…</span>
         </li>
         <li class="steps__item steps__item--current" aria-current="step">
           <span class="steps__number" aria-hidden="true">2</span>
@@ -125,7 +126,7 @@
         </li>
       </ol>
 
-      <form class="enroll-form" id="enroll-form" action="enrollment.html" method="post" data-endpoint="/topic5/enrollments">
+      <form class="enroll-form" id="enroll-form" action="enrollment.html" method="post" novalidate>
         <input type="hidden" name="courseId" value="1">
         <fieldset class="enroll-form__group">
           <legend class="enroll-form__legend"><h3 class="enroll-form__title" data-i18n="enrollment.personalInformation">Personal information</h3></legend>
@@ -133,20 +134,23 @@
             <div class="field">
               <label class="field__label" for="first-name" data-i18n="enrollment.firstName">First name</label>
               <input class="field__input field__input--name" id="first-name" name="firstName" type="text" placeholder="First name" data-i18n-placeholder="enrollment.firstName" required minlength="2" maxlength="40" autocomplete="given-name">
+              <p class="field__error" id="first-name-error" data-error-for="firstName" hidden></p>
             </div>
             <div class="field">
               <label class="field__label" for="last-name" data-i18n="enrollment.lastName">Last name</label>
               <input class="field__input field__input--name" id="last-name" name="lastName" type="text" placeholder="Last name" data-i18n-placeholder="enrollment.lastName" required minlength="2" maxlength="40" autocomplete="family-name">
+              <p class="field__error" id="last-name-error" data-error-for="lastName" hidden></p>
             </div>
             <div class="field">
               <label class="field__label" for="email" data-i18n="enrollment.emailAddress">Email address</label>
               <input class="field__input field__input--email" id="email" name="email" type="email" placeholder="you@example.com" required maxlength="80" autocomplete="email" aria-describedby="email-hint">
               <p class="field__hint u-visually-hidden" id="email-hint" data-i18n="enrollment.emailHint">We will send the enrollment confirmation here.</p>
+              <p class="field__error" id="email-error" data-error-for="email" hidden></p>
             </div>
             <div class="field">
               <label class="field__label" for="phone" data-i18n="enrollment.phoneOptional">Phone (optional)</label>
-              <input class="field__input field__input--phone" id="phone" name="phone" type="tel" inputmode="tel" placeholder="+380 __ ___ __ __" autocomplete="tel" pattern="\+380\s?\d{2}\s?\d{3}\s?\d{2}\s?\d{2}" aria-describedby="phone-error">
-              <p class="field__error" id="phone-error" hidden data-i18n="enrollment.phoneError">Enter a full phone number, e.g. +380 67 123 45 67</p>
+              <input class="field__input field__input--phone" id="phone" name="phone" type="tel" inputmode="tel" placeholder="+380 __ ___ __ __" autocomplete="tel" pattern="\+380\s?\d{2}\s?\d{3}\s?\d{2}\s?\d{2}" data-pattern-message="enrollment.phoneError">
+              <p class="field__error" id="phone-error" data-error-for="phone" hidden></p>
             </div>
           </div>
         </fieldset>
@@ -157,14 +161,17 @@
             <input class="checkbox" id="agree-terms" name="agreeTerms" type="checkbox" value="yes" required>
             <label class="checkbox-field__label" for="agree-terms" data-i18n="enrollment.agreeTerms">I agree to the Terms of Service and Privacy Policy</label>
           </div>
+          <p class="field__error" id="agree-terms-error" data-error-for="agreeTerms" hidden></p>
           <div class="checkbox-field">
             <input class="checkbox" id="newsletter" name="newsletter" type="checkbox" value="yes">
             <label class="checkbox-field__label" for="newsletter" data-i18n="enrollment.newsletter">Send me course updates and study tips</label>
           </div>
         </fieldset>
 
+        <p class="enroll-form__status" role="status" data-status></p>
+
         <div class="enroll-form__actions">
-          <a class="enroll-form__back" href="course-details.html?id=1" data-i18n="enrollment.backToCourse">Back to course</a>
+          <a class="enroll-form__back" href="course-details.html#/item/1" data-bind="back-link" data-i18n="enrollment.backToCourse">Back to course</a>
           <button class="button button--primary enroll-form__submit" type="submit" data-i18n="enrollment.confirmEnrollment">Confirm enrollment</button>
         </div>
       </form>
@@ -174,38 +181,18 @@
       <div class="summary__card">
         <h2 class="summary__title" id="summary-title" data-i18n="enrollment.orderSummary">Order summary</h2>
         <div class="summary__course">
-          <picture class="summary__media">
-  <source type="image/webp" srcset="assets/img/topics/data-science-172.webp 172w, assets/img/topics/data-science-344.webp 344w, assets/img/topics/data-science-688.webp 688w" sizes="108px">
-  <img class="summary__media-img" src="assets/img/topics/data-science-344.png" srcset="assets/img/topics/data-science-172.png 172w, assets/img/topics/data-science-344.png 344w, assets/img/topics/data-science-688.png 688w" sizes="108px" width="344" height="184" alt="" loading="lazy" decoding="async">
-</picture>
-
-          <p class="summary__course-title">Python for Beginners</p>
-          <p class="summary__course-meta">Jane Will · <span data-i18n="courseCard.lessons" data-i18n-vars='{"count":24}'>24 lessons</span></p>
+          <picture class="summary__media" data-bind="media"></picture>
+          <p class="summary__course-title" data-bind="course-title">…</p>
+          <p class="summary__course-meta" data-bind="course-meta">…</p>
         </div>
-        <dl class="summary__lines">
-          <div class="summary__line summary__line--base">
-            <dt class="summary__label" data-i18n="enrollment.lines.base">Course price</dt>
-            <dd class="summary__value">$89</dd>
-          </div>
-          <div class="summary__line summary__line--addon">
-            <dt class="summary__label" data-i18n="enrollment.lines.addon">Mentor support plan</dt>
-            <dd class="summary__value">+$60</dd>
-          </div>
-          <div class="summary__line summary__line--discount">
-            <dt class="summary__label" data-i18n="enrollment.lines.discount">Early-bird discount</dt>
-            <dd class="summary__value">−$20</dd>
-          </div>
-          <div class="summary__line summary__line--total">
-            <dt class="summary__label" data-i18n="enrollment.total">Total</dt>
-            <dd class="summary__value"><data value="129">$129</data></dd>
-          </div>
-        </dl>
-        <form class="promo summary__promo" action="enrollment.html" method="get">
+        <dl class="summary__lines" data-bind="lines"></dl>
+        <form class="promo summary__promo" id="promo-form" action="enrollment.html" method="get" novalidate>
           <label class="promo__label" for="promo-code" data-i18n="enrollment.promoCode">Promo code</label>
           <div class="promo__row">
-            <input class="field__input field__input--promo promo__input" id="promo-code" name="promo" type="text" placeholder="Enter promocode" data-i18n-placeholder="enrollment.promoPlaceholder" maxlength="20" autocomplete="off" spellcheck="false">
+            <input class="field__input field__input--promo promo__input" id="promo-code" name="promo" type="text" placeholder="Enter promocode" data-i18n-placeholder="enrollment.promoPlaceholder" maxlength="20" autocomplete="off" spellcheck="false" aria-describedby="promo-message">
             <button class="button button--outline promo__button" type="submit" data-i18n="common.apply">Apply</button>
           </div>
+          <p class="promo__message" id="promo-message" role="status"></p>
         </form>
         <ul class="summary__perks">
           <li class="summary__perk summary__perk--1" data-i18n="enrollment.perks.certificate">Certificate of completion</li>
@@ -281,7 +268,7 @@
             <a class="footer__link" href="courses.html" data-i18n="footer.columns.pages.courses">Courses</a>
           </li>
           <li class="footer__item">
-            <a class="footer__link" href="course-details.html?id=1" data-i18n="footer.columns.pages.details">Course details</a>
+            <a class="footer__link" href="course-details.html#/item/1" data-i18n="footer.columns.pages.details">Course details</a>
           </li>
           <li class="footer__item">
             <a class="footer__link" href="enrollment.html?course=1" data-i18n="footer.columns.pages.enrollment">Enrollment</a>
@@ -332,6 +319,8 @@
     </div>
   </div>
 </footer>
+
+<p class="status" id="status" role="status"></p>
 
 </body>
 </html>
